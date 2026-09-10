@@ -1,0 +1,80 @@
+@{
+    Layout = "_HomeLayout";
+    ViewData["Title"] = "ห้องพัก & ซูท";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h3 class="fw-bold text-dark mb-1">ห้องพัก & ห้องซูททั้งหมด</h3>
+        <p class="text-muted small mb-0">เลือกห้องพักที่เหมาะกับการเดินทางของคุณ พร้อมรับข้อเสนอที่ดีที่สุด</p>
+    </div>
+    <!-- Status Indicator Legend -->
+    <div class="d-flex gap-3 text-xs fw-semibold">
+        <span class="d-flex align-items-center gap-1"><i class="bi bi-circle-fill text-success"></i> ห้องว่าง</span>
+        <span class="d-flex align-items-center gap-1"><i class="bi bi-circle-fill text-warning"></i> กำลังทำความสะอาด</span>
+        <span class="d-flex align-items-center gap-1"><i class="bi bi-circle-fill text-danger"></i> ห้องเต็ม</span>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Room Item 1 -->
+    <div class="col-12 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+            <div class="position-relative">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" 
+                     class="w-100 object-fit-cover" style="height: 220px;" alt="Deluxe Room">
+                <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">
+                    <i class="bi bi-check-circle me-1"></i> ห้องว่าง
+                </span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h4 class="fw-bold text-dark mb-0">Deluxe Ocean View</h4>
+                    <div class="text-end">
+                        <span class="fs-4 fw-bold text-primary">฿3,200</span>
+                        <span class="text-muted small">/ คืน</span>
+                    </div>
+                </div>
+                <p class="text-muted small mb-3">ห้องพักวิวทะเล พร้อมระเบียงส่วนตัว เตียง คิงไซส์ และสิ่งอำนวยความสะดวกครบครัน</p>
+                <div class="d-flex gap-3 text-muted small mb-4">
+                    <span><i class="bi bi-people me-1"></i> 2 ท่าน</span>
+                    <span><i class="bi bi-arrows-angle me-1"></i> 38 ตร.ม.</span>
+                    <span><i class="bi bi-wifi me-1"></i> ฟรี Wi-Fi</span>
+                </div>
+                <button class="btn btn-primary w-100 mt-auto fw-semibold">จองห้องพักนี้</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Item 2 (Family Room + Promotion Match) -->
+    <div class="col-12 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+            <div class="position-relative">
+                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" 
+                     class="w-100 object-fit-cover" style="height: 220px;" alt="Family Suite">
+                <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">
+                    <i class="bi bi-check-circle me-1"></i> ห้องว่าง
+                </span>
+                <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill fw-bold">
+                    Family Package Free Breakfast
+                </span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h4 class="fw-bold text-dark mb-0">Family Room Suite</h4>
+                    <div class="text-end">
+                        <span class="fs-4 fw-bold text-primary">฿5,500</span>
+                        <span class="text-muted small">/ คืน</span>
+                    </div>
+                </div>
+                <p class="text-muted small mb-3">ห้องครอบครัวกว้างขวาง พิเศษเมื่อเลือกบริการเสริมเตียงเสริม รับฟรีอาหารเช้าทันที</p>
+                <div class="d-flex gap-3 text-muted small mb-4">
+                    <span><i class="bi bi-people me-1"></i> 4 ท่าน</span>
+                    <span><i class="bi bi-arrows-angle me-1"></i> 65 ตร.ม.</span>
+                    <span><i class="bi bi-egg-fried me-1"></i> รับสิทธิ์อาหารเช้าฟรี</span>
+                </div>
+                <button class="btn btn-primary w-100 mt-auto fw-semibold">จองห้องพักนี้</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "เข้าสู่ระบบ";
+}
+
+<div class="mb-4 text-center">
+    <h4 class="fw-bold text-dark">เข้าสู่ระบบ</h4>
+    <p class="text-muted small">กรอกอีเมลและรหัสผ่านเพื่อเข้าสู่ระบบ</p>
+</div>
+
+<form asp-controller="Account" asp-action="Login" method="post">
+    <!-- Email / Username Input -->
+    <div class="mb-3">
+        <label class="form-label fw-medium text-secondary small">อีเมลผู้ใช้งาน</label>
+        <div class="input-group">
+            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
+            <input type="email" name="email" class="form-control bg-light border-start-0" placeholder="name@example.com" required>
+        </div>
+    </div>
+
+    <!-- Password Input -->
+    <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <label class="form-label fw-medium text-secondary small mb-0">รหัสผ่าน</label>
+            <a href="#" class="text-decoration-none small text-primary">ลืมรหัสผ่าน?</a>
+        </div>
+        <div class="input-group">
+            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-lock"></i></span>
+            <input type="password" name="password" class="form-control bg-light border-start-0" placeholder="••••••••" required>
+        </div>
+    </div>
+
+    <!-- Remember Me -->
+    <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+        <label class="form-check-label small text-secondary" for="rememberMe">
+            จดจำการเข้าสู่ระบบ
+        </label>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-brand w-100 mb-3">
+        เข้าสู่ระบบ <i class="bi bi-box-arrow-in-right ms-1"></i>
+    </button>
+</form>
+
+<div class="text-center pt-3 border-top">
+    <p class="mb-0 small text-muted">
+        ยังไม่มีบัญชีสมาชิก? 
+        <a asp-controller="Account" asp-action="Register" class="fw-semibold text-primary text-decoration-none">สมัครสมาชิก</a>
+    </p>
+</div>

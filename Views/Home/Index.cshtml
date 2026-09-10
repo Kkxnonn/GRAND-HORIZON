@@ -1,0 +1,85 @@
+﻿@{
+    Layout = "_HomeLayout";
+    ViewData["Title"] = "หน้าแรก - ค้นหาและจองห้องพัก";
+}
+
+<!-- Hero Section with Search Box -->
+<div class="position-relative bg-dark text-white rounded-4 overflow-hidden mb-5" style="min-height: 480px;">
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80" 
+         class="w-100 h-100 position-absolute top-0 start-0 object-fit-cover opacity-50" alt="Grand Horizon">
+    
+    <div class="position-relative p-4 p-md-5 d-flex flex-column justify-content-center h-100 text-center text-md-start" style="z-index: 2; min-height: 480px;">
+        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-3 py-2 rounded-pill align-self-start mb-2 mx-auto mx-md-0">
+            Welcome to Grand Horizon
+        </span>
+        <h1 class="display-4 fw-bold mb-3">สัมผัสประสบการณ์การพักผ่อนระดับพรีเมียม</h1>
+        <p class="fs-5 text-light opacity-75 mb-4 max-w-2xl">จองห้องพักง่าย มั่นใจด้วยราคาที่ดีที่สุดพร้อมโปรโมชั่นพิเศษมากมายตลอดปี</p>
+
+        <!-- Booking Search Bar Card -->
+        <div class="card border-0 shadow-lg p-3 p-md-4 rounded-4 text-dark bg-white mt-auto">
+            <form asp-controller="Home" asp-action="Rooms" method="get" class="row g-3 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label class="form-label small fw-bold text-muted mb-1"><i class="bi bi-calendar-check text-primary me-1"></i> วันเช็คอิน</label>
+                    <input type="date" class="form-control form-control-lg fs-6" required>
+                </div>
+                <div class="col-12 col-md-3">
+                    <label class="form-label small fw-bold text-muted mb-1"><i class="bi bi-calendar-x text-primary me-1"></i> วันเช็คเอาต์</label>
+                    <input type="date" class="form-control form-control-lg fs-6" required>
+                </div>
+                <div class="col-12 col-md-3">
+                    <label class="form-label small fw-bold text-muted mb-1"><i class="bi bi-people text-primary me-1"></i> ผู้เข้าพัก</label>
+                    <select class="form-select form-select-lg fs-6">
+                        <option value="1">1 ท่าน</option>
+                        <option value="2" selected>2 ท่าน</option>
+                        <option value="4">4 ท่าน (ครอบครัว)</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-search"></i> ค้นหาห้องพัก
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Highlight Features Section -->
+<div class="row g-4 mb-5">
+    <div class="col-12 col-md-4">
+        <div class="card border-0 bg-light p-4 rounded-4 h-100">
+            <i class="bi bi-tag-fill text-primary fs-2 mb-3"></i>
+            <h5 class="fw-bold">โปรโมชั่นอัตโนมัติ</h5>
+            <p class="text-muted small mb-0">ระบบคำนวณส่วนลดให้อัตโนมัติทันทีเมื่อเข้าเงื่อนไข เช่น Long Stay 15% หรือ Early Bird 10%</p>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card border-0 bg-light p-4 rounded-4 h-100">
+            <i class="bi bi-shield-check text-primary fs-2 mb-3"></i>
+            <h5 class="fw-bold">ชำระเงินปลอดภัย</h5>
+            <p class="text-muted small mb-0">รองรับทั้งสแกน QR Code พร้อมพย์ และบัตรเครดิต/เดบิต พร้อมรับ E-Voucher ยืนยันทันที</p>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card border-0 bg-light p-4 rounded-4 h-100">
+            <i class="bi bi-clock-history text-primary fs-2 mb-3"></i>
+            <h5 class="fw-bold">Flash Sale 50%</h5>
+            <p class="text-muted small mb-0">โปรพิเศษหลัง 18:00 น. จองเข้าพักคืนนั้นเลยด้วยส่วนลดห้องหลุดจองทันที 50%</p>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+@* @{
+    ViewData["Title"] = "Home Page";
+    Layout = "_HomeLayout";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div> *@

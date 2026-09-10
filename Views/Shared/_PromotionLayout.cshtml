@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>โปรโมชั่น & ข้อเสนอพิเศษ - Grand Horizon Hotel & Resort</title>
+
+    <!-- Google Fonts (Plus Jakarta Sans & Sarabun) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --primary-dark: #0a58ca;
+            --dark-navy: #0f172a;
+            --slate-gray: #475569;
+            --light-bg: #f8fafc;
+            --card-border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Sarabun', sans-serif;
+            color: #334155;
+            background-color: var(--light-bg);
+        }
+
+        /* Modern Navbar */
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--dark-navy) !important;
+            font-size: 1.35rem;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-color);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #475569 !important;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        /* Custom Buttons */
+        .btn-brand {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-brand:hover {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+        }
+
+        .btn-outline-brand {
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+
+        .btn-outline-brand:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        /* Page Hero Section */
+        .promo-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 3.5rem 0 4.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(13, 110, 253, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .badge-pill {
+            background-color: rgba(13, 110, 253, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            font-weight: 600;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        /* Category Filter Tabs */
+        .category-tabs {
+            margin-top: -2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            color: var(--slate-gray);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            padding: 0.6rem 1.4rem;
+            font-weight: 600;
+            font-size: 0.925rem;
+            transition: all 0.25 ease;
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+        }
+
+        /* Featured Promotion Card */
+        .featured-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.1);
+        }
+
+        .featured-img-wrapper {
+            position: relative;
+            height: 100%;
+            min-height: 280px;
+        }
+
+        .featured-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #ef4444;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Promotion Cards Grid */
+        .promo-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .promo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .promo-thumb {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+        }
+
+        .promo-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .promo-card:hover .promo-thumb img {
+            transform: scale(1.05);
+        }
+
+        .promo-category-tag {
+            position: absolute;
+            bottom: 0.75rem;
+            left: 0.75rem;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 4px;
+        }
+
+        .promo-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .promo-title {
+            font-weight: 700;
+            color: var(--dark-navy);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .promo-desc {
+            color: var(--slate-gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .promo-meta {
+            border-top: 1px dashed var(--card-border);
+            padding-top: 0.85rem;
+            margin-top: auto;
+            font-size: 0.825rem;
+            color: #64748b;
+        }
+
+        /* Promo Code Box */
+        .code-box {
+            background-color: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 0.35rem 0.75rem;
+            font-family: monospace;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        /* Benefits Banner */
+        .benefits-banner {
+            background-color: #ffffff;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .benefit-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            background: rgba(13, 110, 253, 0.08);
+            color: var(--primary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        /* Modern Footer */
+        .footer-custom {
+            background-color: var(--dark-navy);
+            color: #94a3b8;
+            font-size: 0.925rem;
+        }
+
+        .footer-title {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-block;
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            margin-right: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ================= HEADER ================= -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+
+                <!-- LOGO -->
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                    <i class="bi bi-buildings-fill fs-3"></i>
+                    <span>GRAND HORIZON</span>
+                </a>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#hotelNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- NAVBAR MENU -->
+                <div class="collapse navbar-collapse" id="hotelNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">หน้าแรก</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">ห้องพัก & ซูท</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active fw-bold" href="#">โปรโมชั่น</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">การจองของฉัน</a>
+                        </li>
+                        
+                        <!-- Utility Divider -->
+                        <div class="vr d-none d-lg-block mx-2 text-black-50" style="height: 20px;"></div>
+
+                        <li class="nav-item me-lg-2">
+                            <a class="nav-link d-flex align-items-center gap-1" href="#">
+                                <i class="bi bi-globe"></i> TH/THB
+                            </a>
+                        </li>
+
+                        <li class="nav-item mt-2 mt-lg-0">
+                            <a class="btn btn-brand w-100 d-flex align-items-center justify-content-center gap-2" href="#">
+                                <i class="bi bi-person-circle"></i> เข้าสู่ระบบ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="promo-hero">
+        <div class="container text-center text-lg-start">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge-pill d-inline-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-stars"></i> Exclusives & Special Offers
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3 text-white">โปรโมชั่น & ข้อเสนอสุดพิเศษ</h1>
+                    <p class="lead text-white-50 mb-0 pe-lg-5 fs-6">
+                        ยกระดับช่วงเวลาพักผ่อนของคุณให้พิเศษยิ่งขึ้น ด้วยข้อเสนอห้องพัก ส่วนลดสปา และแพ็กเกจสุดคุ้ม การันตีราคาดีที่สุดเมื่อจองตรงกับ Grand Horizon
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="p-3 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-10 d-inline-block text-start text-white w-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-shield-check text-primary fs-1"></i>
+                            <div>
+                                <div class="fw-bold fs-6">Best Rate Guarantee</div>
+                                <div class="small text-white-50">จองตรงคุ้มที่สุด รับส่วนลดเพิ่มทันที 10% สำหรับสมาชิก</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CATEGORY FILTER TABS ================= -->
+    <div class="container category-tabs">
+        <div class="d-flex gap-2 overflow-x-auto pb-2 scrollbar-hidden justify-content-start justify-content-md-center">
+            <button class="btn filter-btn active" type="button"><i class="bi bi-grid-fill me-1"></i> โปรโมชั่นทั้งหมด</button>
+            <button class="btn filter-btn" type="button"><i class="bi bi-door-open-fill me-1"></i> ห้องพัก & ซูท</button>
+            <button class="btn filter-btn" type="button"><i class="bi bi-cup-hot-fill me-1"></i> อาหาร & สปา</button>
+            <button class="btn filter-btn" type="button"><i class="bi bi-gem-fill me-1"></i> ข้อเสนอสมาชิก</button>
+            <button class="btn filter-btn" type="button"><i class="bi bi-calendar-event-fill me-1"></i> แพ็กเกจจัดเลี้ยง</button>
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="container flex-grow-1 my-5">
+        <main role="main" class="pb-3">
+
+            <!-- FEATURED PROMOTION (HIGHLIGHT) -->
+            <div class="featured-card mb-5">
+                <div class="row g-0 align-items-center">
+                    <div class="col-lg-7">
+                        <div class="featured-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" alt="Early Bird Escape">
+                            <div class="discount-badge">
+                                <i class="bi bi-lightning-charge-fill me-1"></i> HOT DEAL -35%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="p-4 p-xl-5">
+                            <div class="text-primary fw-bold text-uppercase small mb-2 tracking-wide">
+                                <i class="bi bi-award-fill me-1"></i> Highlighted Deal
+                            </div>
+                            <h2 class="fw-bold text-dark-navy mb-3">Grand Early Bird Escape 2026</h2>
+                            <p class="text-secondary mb-4 fs-6">
+                                วางแผนวันหยุดล่วงหน้าอย่างสบายใจ จองห้องพักประเภท Luxury Ocean View ล่วงหน้าอย่างน้อย 21 วัน รับส่วนลดทันที 35% พร้อมอาหารเช้าแบบบุฟเฟต์สำหรับ 2 ท่าน และเลทเช็กเอาต์ได้ถึง 14:00 น.
+                            </p>
+                            
+                            <div class="bg-light p-3 rounded-3 mb-4 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <div class="text-muted small">โค้ดส่วนลด</div>
+                                    <span class="code-box">EARLYBIRD35</span>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-muted small">เริ่มต้นเพียง</div>
+                                    <div class="fw-bold text-primary fs-5">฿3,250 <span class="fs-6 text-muted fw-normal">/คืน</span></div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="#" class="btn btn-brand flex-grow-1 d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-calendar-check"></i> จองโปรโมชั่นนี้
+                                </a>
+                                <a href="#" class="btn btn-outline-brand" data-bs-toggle="tooltip" title="ดูรายละเอียดเงื่อนไข">
+                                    <i class="bi bi-info-circle"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMOTIONS GRID -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h3 class="fw-bold text-dark-navy m-0">ข้อเสนอพิเศษทั้งหมด</h3>
+                    <p class="text-muted small m-0">พบกับดีลคุ้มค่าที่คัดสรรมาเพื่อคุณโดยเฉพาะ</p>
+                </div>
+                <div class="text-end">
+                    <span class="text-muted small">แสดง 6 จาก 12 โปรโมชั่น</span>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+
+                <!-- CARD 1 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="promo-card">
+                        <div class="promo-thumb">
+                            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Weekend Getaway">
+                            <span class="promo-category-tag">ห้องพัก & ซูท</span>
+                            <div class="discount-badge" style="top: auto; bottom: 0.75rem; left: auto; right: 0.75rem; position: absolute;">
+                                ลด 25%
+                            </div>
+                        </div>
+                        <div class="promo-body">
+                            <h4 class="promo-title">Weekend Gateway Relaxing Package</h4>
+                            <p class="promo-desc">
+                                ชาร์จพลังในวันหยุดเสาร์-อาทิตย์ พร้อมบริการสปาทรีตเมนต์ 60 นาทีสำหรับ 2 ท่าน และเครดิตรับประทานอาหาร 500 บาท
+                            </p>
+                            <div class="promo-meta d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-clock me-1"></i> วันนี้ - 31 ต.ค. 2026</span>
+                                <span class="fw-bold text-primary">฿4,200 /คืน</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-outline-brand w-100 btn-sm py-2">ดูรายละเอียด & จอง</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="promo-card">
+                        <div class="promo-thumb">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Spa & Wellness Privileges">
+                            <span class="promo-category-tag">อาหาร & สปา</span>
+                        </div>
+                        <div class="promo-body">
+                            <h4 class="promo-title">The Horizon Signature Spa & Afternoon Tea</h4>
+                            <p class="promo-desc">
+                                ปรนนิบัติผิวพรรณด้วยนวดน้ำมันอโรมาสูตรเอกลักษณ์ 90 นาที ต่อด้วยจิบน้ำชายามบ่ายสุดหรู ณ Horizon Lounge
+                            </p>
+                            <div class="promo-meta d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-clock me-1"></i> ใช้ได้ทุกวัน</span>
+                                <span class="fw-bold text-primary">฿2,190 /ท่าน</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-outline-brand w-100 btn-sm py-2">ดูรายละเอียด & จอง</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="promo-card">
+                        <div class="promo-thumb">
+                            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Long Stay Saver">
+                            <span class="promo-category-tag">ห้องพัก & ซูท</span>
+                            <div class="discount-badge" style="top: auto; bottom: 0.75rem; left: auto; right: 0.75rem; position: absolute; background:#059669;">
+                                พัก 3 จ่าย 2
+                            </div>
+                        </div>
+                        <div class="promo-body">
+                            <h4 class="promo-title">Long Stay Saver: Stay 3 Nights, Pay 2</h4>
+                            <p class="promo-desc">
+                                ยิ่งพักนาน ยิ่งคุ้มค่า! จองห้องพักต่อเนื่อง 3 คืนขึ้นไป จ่ายเพียง 2 คืน พร้อมบริการรถรับ-ส่งสนามบินฟรี
+                            </p>
+                            <div class="promo-meta d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-clock me-1"></i> หมดเขต 15 ธ.ค. 2026</span>
+                                <span class="fw-bold text-primary">เฉลี่ย ฿2,800 /คืน</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-outline-brand w-100 btn-sm py-2">ดูรายละเอียด & จอง</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="promo-card">
+                        <div class="promo-thumb">
+                            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80" alt="Romantic Escape">
+                            <span class="promo-category-tag">แพ็กเกจพิเศษ</span>
+                        </div>
+                        <div class="promo-body">
+                            <h4 class="promo-title">Romantic Honeymoon & Anniversary Escape</h4>
+                            <p class="promo-desc">
+                                เติมความหวานด้วยบริการจัดดอกไม้ในห้องพัก ช็อคโกแลตพรีเมียม ไวน์ชั้นดี 1 ขวด และดินเนอร์ใต้แสงดาวริมหาด
+                            </p>
+                            <div class="promo-meta d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-clock me-1"></i> ตลอดปี 2026</span>
+                                <span class="fw-bold text-primary">฿7,500 /แพ็กเกจ</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-outline-brand w-100 btn-sm py-2">ดูรายละเอียด & จอง</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 5 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="promo-card">
+                        <div class="promo-thumb">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Dining Buffet">
+                            <span class="promo-category-tag">อาหาร & สปา</span>
+                            <div class="discount-badge" style="top: auto; bottom: 0.75rem; left: auto; right: 0.75rem; position: absolute;">
+                                มา 4 จ่าย 3
+                            </div>
+                        </div>
+                        <div class="promo-body">
+                            <h4 class="promo-title">Seafood Night Buffet - Come 4 Pay 3</h4>
+                            <p class="promo-desc">
+                                อิ่มอร่อยกับบุฟเฟต์ซีฟู้ดสดใหม่ กุ้งแม่น้ำ ปูม้า และอาหารนานาชาติ ทุกคืนวันศุกร์และเสาร์ มา 4 ท่าน จ่ายเพียง 3 ท่าน
+                            </p>
+                            <div class="promo-meta d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-clock me-1"></i> ศุกร์ - เสาร์</span>
+                                <span class="fw-bold text-primary">฿1,290++ /ท่าน</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-outline-brand w-100 btn-sm py-2">ดูรายละเอียด & จอง</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 6 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="promo-card">
+                        <div class="promo-thumb">
+                            <img src="https://images.unsplash.com/photo-1563911302283-d2bc129e7570?auto=format&fit=crop&w=800&q=80" alt="Member Exclusive">
+                            <span class="promo-category-tag">ข้อเสนอสมาชิก</span>
+                            <div class="discount-badge" style="top: auto; bottom: 0.75rem; left: auto; right: 0.75rem; position: absolute; background:#7c3aed;">
+                                MEMBER ONLY
+                            </div>
+                        </div>
+                        <div class="promo-body">
+                            <h4 class="promo-title">Grand Horizon Rewards Extra 15% Off</h4>
+                            <p class="promo-desc">
+                                สิทธิพิเศษเฉพาะสมาชิก รับส่วนลดเพิ่มทันที 15% จากทุกราคาโปรโมชั่น พร้อมสะสมคะแนน 2 เท่าเพื่อแลกห้องพักฟรี
+                            </p>
+                            <div class="promo-meta d-flex align-items-center justify-content-between">
+                                <span><i class="bi bi-person-badge me-1"></i> เฉพาะสมาชิก</span>
+                                <span class="fw-bold text-primary">ส่วนลดพิเศษ</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="#" class="btn btn-brand w-100 btn-sm py-2">สมัครสมาชิกฟรี</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- MEMBER BENEFIT BANNER -->
+            <div class="benefits-banner mb-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-dark-navy">ทำไมต้องจองตรงกับ Grand Horizon?</h3>
+                    <p class="text-muted">รับสิทธิประโยชน์และหลักประกันความคุ้มค่าสูงสุดทุกครั้งที่ทำการจอง</p>
+                </div>
+                <div class="row g-4 text-center">
+                    <div class="col-12 col-md-4">
+                        <div class="benefit-icon-wrapper">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark-navy">ราคาดีที่สุดเสมอ</h5>
+                        <p class="text-muted small m-0">หากพบราคาที่ถูกกว่าภายใน 24 ชม. ยินดีปรับลดราคาให้เท่ากันพร้อมรับส่วนลดเพิ่ม 10%</p>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="benefit-icon-wrapper">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark-navy">ยืดหยุ่นในการยกเลิก</h5>
+                        <p class="text-muted small m-0">ปรับเปลี่ยนวันเข้าพักหรือยกเลิกการจองได้ฟรีล่วงหน้าสูงสุด 24 ชั่วโมงก่อนเข้าพัก</p>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="benefit-icon-wrapper">
+                            <i class="bi bi-gift-fill"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark-navy">สิทธิพิเศษเพิ่มเติม</h5>
+                        <p class="text-muted small m-0">รับเครดิตเครื่องดื่มต้อนรับ ฟรี Wi-Fi ความเร็วสูง และสิทธิ์ลุ้นอัปเกรดห้องพักฟรี</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ SECTION -->
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold text-dark-navy">คำถามที่พบบ่อยเกี่ยวกับโปรโมชั่น</h3>
+                    </div>
+                    <div class="accordion accordion-flush bg-white rounded-3 p-3 border" id="promoFaqAccordion">
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-semibold text-dark-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    ขั้นตอนการใช้โค้ดส่วนลดโปรโมชั่นทำอย่างไร?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#promoFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    คุณสามารถนำโค้ดส่วนลดระบุในช่อง "Promo Code" หรือ "โค้ดส่วนลด" ในหน้าค้นหาห้องพักหรือหน้าชำระเงิน ระบบจะคำนวณส่วนลดให้อัตโนมัติทันทีก่อนการยืนยันการจอง
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold text-dark-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    สามารถใช้โปรโมชั่นร่วมกับสิทธิพิเศษอื่นๆ ได้หรือไม่?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#promoFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    โดยทั่วไปโปรโมชั่นไม่สามารถใช้ซ้อนร่วมกับส่วนลดรายการอื่นได้ เว้นแต่สิทธิพิเศษของสมาชิก Grand Horizon Rewards ที่ได้รับสิทธิ์ส่วนลดเพิ่มเติมตามเงื่อนไขที่กำหนดไว้ในแต่ละโปรโมชั่น
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-semibold text-dark-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    หากต้องการยกเลิกการจองห้องพักที่ใช้โปรโมชั่น จะได้รับเงินคืนหรือไม่?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#promoFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    ขึ้นอยู่กับข้อกำหนดของแต่ละโปรโมชั่น โปรโมชั่นทั่วไปสามารถยกเลิกฟรีล่วงหน้า 24-48 ชั่วโมง แต่โปรโมชั่นราคาพิเศษอย่าง Early Bird หรือ Non-refundable อาจไม่สามารถขอคืนเงินได้ กรุณาตรวจสอบเงื่อนไขในบัตรจองของคุณ
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer-custom mt-auto pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-5">
+
+                <!-- BRAND INFO -->
+                <div class="col-12 col-lg-4">
+                    <div class="d-flex align-items-center gap-2 text-white fw-bold fs-4 mb-3">
+                        <i class="bi bi-buildings-fill text-primary"></i> GRAND HORIZON
+                    </div>
+                    <p class="pe-lg-4 mb-4">
+                        สัมผัสประสบการณ์การพักผ่อนระดับพรีเมียม จองห้องพักง่าย มั่นใจด้วยราคาทีดีที่สุดพร้อมบริการตลอด 24 ชั่วโมง
+                    </p>
+                    <div class="d-flex">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-line"></i></a>
+                    </div>
+                </div>
+
+                <!-- QUICK LINKS -->
+                <div class="col-6 col-md-3 col-lg-2 footer-links">
+                    <div class="footer-title">เมนูหลัก</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">ค้นหาห้องพัก</a></li>
+                        <li><a href="#">สิทธิพิเศษสมาชิก</a></li>
+                        <li><a href="#">รีวิวจากผู้เข้าพัก</a></li>
+                        <li><a href="#">บทความท่องเที่ยว</a></li>
+                    </ul>
+                </div>
+
+                <!-- POLICIES -->
+                <div class="col-6 col-md-3 col-lg-2 footer-links">
+                    <div class="footer-title">ช่วยเหลือ & นโยบาย</div>
+                    <ul class="list-unstyled">
+                        <li><a href="#">ศูนย์ช่วยเหลือ</a></li>
+                        <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+                        <li><a href="#">ข้อกำหนดเงื่อนไข</a></li>
+                        <li><a href="#">นโยบายการยกเลิก</a></li>
+                    </ul>
+                </div>
+
+                <!-- CONTACT & NEWSLETTER -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="footer-title">ติดต่อเรา</div>
+                    <p class="mb-2"><i class="bi bi-geo-alt me-2 text-primary"></i> 123 ถนนสุขุมวิท, คลองเตย, กรุงเทพฯ 10110</p>
+                    <p class="mb-2"><i class="bi bi-telephone me-2 text-primary"></i> 02-123-4567</p>
+                    <p class="mb-4"><i class="bi bi-envelope me-2 text-primary"></i> reservation@grandhorizon.com</p>
+                    
+                    <div class="footer-title fs-6 mb-2">รับส่วนลดพิเศษสำหรับสมาชิก</div>
+                    <div class="input-group">
+                        <input type="email" class="form-control border-0 bg-dark text-white shadow-none" placeholder="ใส่อีเมลของคุณ" style="background-color: #1e293b !important;">
+                        <button class="btn btn-primary fw-semibold" type="button">สมัคร</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="border-top border-secondary border-opacity-25 pt-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
+                <div>© 2026 Grand Horizon Hotel Group. All rights reserved.</div>
+                <div class="d-flex gap-3 fs-5 text-white-50">
+                    <i class="bi bi-credit-card-2-front"></i>
+                    <i class="bi bi-paypal"></i>
+                    <i class="bi bi-qr-code-scan"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+```eof
+
+I have generated the HTML file `promotions.html` matching the design and color scheme of your **Grand Horizon Hotel & Resort** template.
+
+### Features Included:
+1. **Identical Visual Design**: Built using the exact same primary (`#0d6efd`), navy (`#0f172a`), slate (`#475569`), fonts (`Sarabun`, `Plus Jakarta Sans`), and Bootstrap 5 layout.
+2. **Hero Header**: Dark navy gradient banner with a headline, description, and "Best Rate Guarantee" callout.
+3. **Category Filter Tabs**: Pill buttons to filter between All Promotions, Rooms & Suites, Dining & Spa, Member Deals, and Events.
+4. **Featured Deal Card**: Highlights a top-tier "Early Bird Escape" offer with a promo code snippet and discount badge.
+5. **Promotions Grid**: Clean, responsive card grid showing various deal types (Weekend Getaway, Spa & Afternoon Tea, Stay 3 Pay 2, Honeymoon Package, Seafood Buffet, and Member Exclusive).
+6. **Direct Booking Benefits**: Reassures users with price matching, free cancellation, and member perks.
+7. **FAQ Accordion**: Built-in Bootstrap accordion addressing common promotion questions.
+
+You can easily copy the main `<main role="main">...</main>` portion directly into your ASP.NET Core `Views/Promotion/Index.cshtml` view!

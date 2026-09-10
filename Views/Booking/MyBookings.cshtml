@@ -1,0 +1,206 @@
+@{
+    Layout = "_HomeLayout";
+    ViewData["Title"] = "การจองของฉัน";
+}
+
+<style>
+    /* User Dashboard Styling */
+    .dashboard-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        background-color: #ffffff;
+    }
+
+    .user-nav .list-group-item {
+        border: none;
+        padding: 0.75rem 1rem;
+        font-weight: 500;
+        color: #475569;
+        border-radius: 8px !important;
+        margin-bottom: 0.25rem;
+        transition: all 0.2s ease;
+    }
+
+    .user-nav .list-group-item:hover,
+    .user-nav .list-group-item.active {
+        background-color: var(--primary-color);
+        color: #ffffff;
+    }
+
+    .badge-status-confirmed {
+        background-color: #dcfce7;
+        color: #15803d;
+    }
+
+    .badge-status-completed {
+        background-color: #f1f5f9;
+        color: #475569;
+    }
+
+    .booking-item-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        transition: all 0.2s ease;
+    }
+
+    .booking-item-card:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+</style>
+
+<div class="row g-4 my-2">
+
+    <!-- ================= SIDEBAR MENU (USER PORTAL) ================= -->
+    <div class="col-12 col-lg-3">
+        <!-- User Brief Profile Card -->
+        <div class="card dashboard-card p-3 mb-3 text-center text-lg-start">
+            <div class="d-flex flex-column flex-lg-row align-items-center gap-3">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-4" 
+                     style="width: 52px; height: 52px; flex-shrink: 0;">
+                    S
+                </div>
+                <div class="text-truncate">
+                    <h6 class="fw-bold mb-0 text-dark">คุณสุพิชฌาย์</h6>
+                    <small class="text-muted">member@example.com</small>
+                </div>
+            </div>
+            <hr class="my-3 text-muted opacity-25">
+            <div class="d-flex justify-content-between align-items-center small text-muted px-1">
+                <span><i class="bi bi-star-fill text-warning me-1"></i> สมาชิก Silver</span>
+                <span class="badge bg-primary-subtle text-primary fw-semibold">1,250 คะแนน</span>
+            </div>
+        </div>
+
+        <!-- Navigation Sub-menu -->
+        <div class="card dashboard-card p-2">
+            <div class="list-group user-nav">
+                <a href="#" class="list-group-item list-group-item-action active d-flex align-items-center gap-2">
+                    <i class="bi bi-journal-check fs-5"></i> ประวัติการจองของฉัน
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                    <i class="bi bi-person-gear fs-5"></i> ข้อมูลส่วนตัว
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                    <i class="bi bi-credit-card-2-front fs-5"></i> วิธีการชำระเงิน
+                </a>
+                <a asp-controller="Account" asp-action="Login" class="list-group-item list-group-item-action d-flex align-items-center text-danger gap-2 mt-2">
+                    <i class="bi bi-box-arrow-right fs-5"></i> ออกจากระบบ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTENT (MY BOOKINGS) ================= -->
+    <div class="col-12 col-lg-9">
+        <div class="card dashboard-card p-4">
+
+            <!-- Title & Action -->
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center pb-3 mb-4 border-bottom gap-2">
+                <div>
+                    <h4 class="fw-bold text-dark mb-1">การจองของฉัน</h4>
+                    <p class="text-muted small mb-0">ตรวจสอบ รายละเอียด และสถานะรายการจองห้องพักทั้งหมดของคุณ</p>
+                </div>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-brand btn-sm d-inline-flex align-items-center justify-content-center gap-1">
+                    <i class="bi bi-plus-lg"></i> จองห้องพักเพิ่ม
+                </a>
+            </div>
+
+            <!-- Status Filter Tabs -->
+            <ul class="nav nav-pills gap-2 mb-4">
+                <li class="nav-item">
+                    <a class="nav-link bg-primary text-white active fw-semibold py-1.5 px-3 rounded-3" href="#">ทั้งหมด (2)</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-secondary bg-light py-1.5 px-3 rounded-3" href="#">รอเข้าพัก</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-secondary bg-light py-1.5 px-3 rounded-3" href="#">เสร็จสิ้นแล้ว</a>
+                </li>
+            </ul>
+
+            <!-- Booking List Items -->
+            <div class="d-flex flex-column gap-3">
+
+                <!-- ITEM 1: Confirmed / Upcoming Booking -->
+                <div class="booking-item-card p-3 p-md-4">
+                    <div class="row g-3 align-items-center">
+                        <!-- Image -->
+                        <div class="col-12 col-md-3">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" 
+                                 class="img-fluid rounded-3 object-fit-cover w-100" style="height: 110px;" alt="Room Image">
+                        </div>
+
+                        <!-- Details -->
+                        <div class="col-12 col-md-6">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="badge badge-status-confirmed rounded-pill px-2.5 py-1 text-xs fw-semibold">
+                                    <i class="bi bi-check-circle-fill me-1"></i> ยืนยันแล้ว
+                                </span>
+                                <span class="text-muted small">#GH-2026-8901</span>
+                            </div>
+                            <h5 class="fw-bold text-dark mb-1">Deluxe Ocean View King Room</h5>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-calendar3 text-primary me-1"></i> 15 ต.ค. 2026 - 17 ต.ค. 2026 (2 คืน)
+                            </p>
+                            <div class="d-flex gap-3 text-xs text-muted">
+                                <span><i class="bi bi-people me-1"></i> ผู้เข้าพัก 2 ท่าน</span>
+                                <span><i class="bi bi-egg-fried me-1"></i> รวมอาหารเช้า</span>
+                            </div>
+                        </div>
+
+                        <!-- Price & Actions -->
+                        <div class="col-12 col-md-3 text-md-end border-top border-md-0 pt-3 pt-md-0">
+                            <div class="text-muted small">ราคารวมทั้งสิ้น</div>
+                            <div class="fs-4 fw-bold text-primary mb-2">฿6,500</div>
+                            <button class="btn btn-outline-primary btn-sm w-100">
+                                ดูใบยืนยันการจอง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 2: Completed Booking -->
+                <div class="booking-item-card p-3 p-md-4 opacity-75">
+                    <div class="row g-3 align-items-center">
+                        <!-- Image -->
+                        <div class="col-12 col-md-3">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80" 
+                                 class="img-fluid rounded-3 object-fit-cover w-100" style="height: 110px;" alt="Room Image">
+                        </div>
+
+                        <!-- Details -->
+                        <div class="col-12 col-md-6">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="badge badge-status-completed rounded-pill px-2.5 py-1 text-xs">
+                                    เข้าพักเรียบร้อยแล้ว
+                                </span>
+                                <span class="text-muted small">#GH-2026-1120</span>
+                            </div>
+                            <h5 class="fw-bold text-dark mb-1">Grand Suite Horizon Sea View</h5>
+                            <p class="text-muted small mb-2">
+                                <i class="bi bi-calendar3 me-1"></i> 10 ส.ค. 2026 - 11 ส.ค. 2026 (1 คืน)
+                            </p>
+                            <div class="d-flex gap-3 text-xs text-muted">
+                                <span><i class="bi bi-people me-1"></i> ผู้เข้าพัก 2 ท่าน</span>
+                            </div>
+                        </div>
+
+                        <!-- Price & Actions -->
+                        <div class="col-12 col-md-3 text-md-end border-top border-md-0 pt-3 pt-md-0">
+                            <div class="text-muted small">ราคารวมทั้งสิ้น</div>
+                            <div class="fs-5 fw-bold text-secondary mb-2">฿4,200</div>
+                            <button class="btn btn-light btn-sm border w-100">
+                                จองอีกครั้ง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
