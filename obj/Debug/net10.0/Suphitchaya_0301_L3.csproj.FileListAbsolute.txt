@@ -95,3 +95,4 @@ c:\Users\Hydrangea\Suphitchaya_0301_L3\obj\Debug\net10.0\refint\Suphitchaya_0301
 c:\Users\Hydrangea\Suphitchaya_0301_L3\obj\Debug\net10.0\Suphitchaya_0301_L3.pdb
 c:\Users\Hydrangea\Suphitchaya_0301_L3\obj\Debug\net10.0\Suphitchaya_0301_L3.genruntimeconfig.cache
 c:\Users\Hydrangea\Suphitchaya_0301_L3\obj\Debug\net10.0\ref\Suphitchaya_0301_L3.dll
+C:\Users\Hydrangea\Suphitchaya_0301_L3\obj\Debug\net10.0\Suphitchaya_0301_L3.sourcelink.json
