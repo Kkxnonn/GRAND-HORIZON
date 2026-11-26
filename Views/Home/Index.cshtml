@@ -1,85 +1,152 @@
-﻿@{
+@model IEnumerable<Suphitchaya_0301_L3.Models.RoomType>
+@{
     Layout = "_HomeLayout";
     ViewData["Title"] = "หน้าแรก - ค้นหาและจองห้องพัก";
 }
 
 <!-- Hero Section with Search Box -->
 <div class="position-relative bg-dark text-white rounded-4 overflow-hidden mb-5" style="min-height: 480px;">
-    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80" 
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80"
          class="w-100 h-100 position-absolute top-0 start-0 object-fit-cover opacity-50" alt="Grand Horizon">
     
-    <div class="position-relative p-4 p-md-5 d-flex flex-column justify-content-center h-100 text-center text-md-start" style="z-index: 2; min-height: 480px;">
-        <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-3 py-2 rounded-pill align-self-start mb-2 mx-auto mx-md-0">
+    <div class="position-relative p-4 p-md-5 d-flex flex-column justify-content-center h-100 text-center text-md-start"
+         style="z-index: 2; min-height: 480px;">
+        <span
+            class="badge bg-primary-subtle text-primary fw-bold text-uppercase px-3 py-2 rounded-pill align-self-start mb-2 mx-auto mx-md-0">
             Welcome to Grand Horizon
         </span>
         <h1 class="display-4 fw-bold mb-3">สัมผัสประสบการณ์การพักผ่อนระดับพรีเมียม</h1>
-        <p class="fs-5 text-light opacity-75 mb-4 max-w-2xl">จองห้องพักง่าย มั่นใจด้วยราคาที่ดีที่สุดพร้อมโปรโมชั่นพิเศษมากมายตลอดปี</p>
+        <p class="fs-5 text-light opacity-75 mb-4 max-w-2xl">จองห้องพักง่าย มั่นใจด้วยราคามาตรฐานโปร่งใส เท่ากันทุกวันตลอดปี ไม่มีบวกเพิ่ม</p>
 
-        <!-- Booking Search Bar Card -->
-        <div class="card border-0 shadow-lg p-3 p-md-4 rounded-4 text-dark bg-white mt-auto">
-            <form asp-controller="Home" asp-action="Rooms" method="get" class="row g-3 align-items-end">
-                <div class="col-12 col-md-3">
-                    <label class="form-label small fw-bold text-muted mb-1"><i class="bi bi-calendar-check text-primary me-1"></i> วันเช็คอิน</label>
-                    <input type="date" class="form-control form-control-lg fs-6" required>
+            <!-- Booking Search Bar Card -->
+            <div class="card border-0 shadow-lg p-3 p-md-4 rounded-4 text-dark bg-white mt-auto">
+                <form asp-controller="Home" asp-action="Rooms" method="get" class="row g-3 align-items-end">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small fw-bold text-muted mb-1"><i
+                            class="bi bi-calendar-check text-primary me-1"></i> วันเช็คอิน</label>
+                            <input type="date" name="checkIn" id="homeCheckIn" class="form-control form-control-lg fs-6" 
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")" 
+                                   value="@DateTime.Today.ToString("yyyy-MM-dd")" required>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label small fw-bold text-muted mb-1"><i
+                                class="bi bi-calendar-x text-primary me-1"></i> วันเช็คเอาต์</label>
+                                <input type="date" name="checkOut" id="homeCheckOut" class="form-control form-control-lg fs-6" 
+                                       min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" 
+                                       value="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" required>
+                            </div>
+                            <div class="col-12 col-md-3">
+                                <label class="form-label small fw-bold text-muted mb-1"><i
+                                    class="bi bi-people text-primary me-1"></i> ผู้เข้าพัก</label>
+                                    <select name="guests" class="form-select form-select-lg fs-6">
+                                        <option value="1">1 ท่าน</option>
+                                        <option value="2" selected>2 ท่าน</option>
+                                        <option value="4">4 ท่าน (ครอบครัว)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-3">
+                                    <button type="submit"
+                                            class="btn btn-primary btn-lg w-100 fw-bold d-flex align-items-center justify-content-center gap-2">
+                                        <i class="bi bi-search"></i> ค้นหาห้องพัก
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-12 col-md-3">
-                    <label class="form-label small fw-bold text-muted mb-1"><i class="bi bi-calendar-x text-primary me-1"></i> วันเช็คเอาต์</label>
-                    <input type="date" class="form-control form-control-lg fs-6" required>
+
+                <!-- Highlight Features Section -->
+                <div class="row g-4 mb-5">
+                    <div class="col-12 col-md-4">
+                        <div class="card border-0 bg-light p-4 rounded-4 h-100">
+                            <i class="bi bi-calendar2-week text-primary fs-2 mb-3"></i>
+                            <h5 class="fw-bold">ราคาเท่ากันทุกวัน</h5>
+                            <p class="text-muted small mb-0">ราคามาตรฐานโปร่งใส อัตราเดียวกันทุกวัน ทั้งวันธรรมดา วันหยุดสุดสัปดาห์ และวันหยุดนักขัตฤกษ์</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card border-0 bg-light p-4 rounded-4 h-100">
+                            <i class="bi bi-shield-check text-primary fs-2 mb-3"></i>
+                            <h5 class="fw-bold">ชำระเงินปลอดภัย</h5>
+                            <p class="text-muted small mb-0">รองรับทั้งสแกน QR Code พร้อมเพย์ และบัตรเครดิต/เดบิต พร้อมรับ E-Voucher ยืนยันทันที</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="card border-0 bg-light p-4 rounded-4 h-100">
+                            <i class="bi bi-calendar-check text-primary fs-2 mb-3"></i>
+                            <h5 class="fw-bold">เลือกวันเข้าพักได้สะดวก</h5>
+                            <p class="text-muted small mb-0">เลือกวันที่เช็กอิน-เช็กเอาต์ได้ยืดหยุ่น ระบบคำนวณราคาตามจำนวนคืนทันทีแบบเรียลไทม์</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-12 col-md-3">
-                    <label class="form-label small fw-bold text-muted mb-1"><i class="bi bi-people text-primary me-1"></i> ผู้เข้าพัก</label>
-                    <select class="form-select form-select-lg fs-6">
-                        <option value="1">1 ท่าน</option>
-                        <option value="2" selected>2 ท่าน</option>
-                        <option value="4">4 ท่าน (ครอบครัว)</option>
-                    </select>
+
+        <!-- Featured Rooms Section -->
+        <div class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h3 class="fw-bold text-dark mb-1">ห้องพักแนะนำ</h3>
+                    <p class="text-muted small mb-0">คัดสรรประเภทห้องพักยอดนิยม พร้อมราคามาตรฐานเท่ากันทุกวัน</p>
                 </div>
-                <div class="col-12 col-md-3">
-                    <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold d-flex align-items-center justify-content-center gap-2">
-                        <i class="bi bi-search"></i> ค้นหาห้องพัก
-                    </button>
-                </div>
-            </form>
+                <a asp-controller="Home" asp-action="Rooms" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-medium">
+                    ดูห้องพักทั้งหมด <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+
+            <div class="row g-4">
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var room in Model)
+                    {
+                        var imgUrl = !string.IsNullOrEmpty(room.ImageUrl) 
+                            ? room.ImageUrl 
+                            : "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80";
+
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 d-flex flex-column bg-white">
+                                <div class="position-relative">
+                                    <img src="@imgUrl"
+                                         class="w-100 object-fit-cover" style="height: 220px;" alt="@room.Name">
+                                    <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">
+                                        ฿@room.BasePrice.ToString("N0") / คืน
+                                    </span>
+                                    <span class="badge bg-success position-absolute bottom-0 start-0 m-3 px-2 py-1 rounded-pill small">
+                                        <i class="bi bi-check-circle-fill me-1"></i> ราคาเท่ากันทุกวัน
+                                    </span>
+                                </div>
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <h5 class="fw-bold mb-2 text-dark">@room.Name</h5>
+                                    <p class="text-muted small mb-3 flex-grow-1" style="min-height: 40px;">
+                                        @(room.Description ?? "ห้องพักหรูหราพร้อมสิ่งอำนวยความสะดวกครบครัน สัมผัสความผ่อนคลายระดับพรีเมียม")
+                                    </p>
+                                    <div class="d-flex gap-2 text-muted small mb-4 align-items-center">
+                                        <span><i class="bi bi-people text-primary me-1"></i> @room.MaxGuests ท่าน</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-wifi text-primary me-1"></i> ฟรี Wi-Fi</span>
+                                        <span>•</span>
+                                        <span><i class="bi bi-cup-hot text-primary me-1"></i> รวมอาหารเช้า</span>
+                                    </div>
+                                    <div class="d-flex gap-2 mt-auto">
+                                        <a asp-controller="Booking" asp-action="Create" asp-route-roomTypeId="@room.Id"
+                                           class="btn btn-primary flex-grow-1 fw-medium rounded-pill py-2">
+                                            <i class="bi bi-calendar-check me-1"></i> จองห้องพัก
+                                        </a>
+                                        <a asp-controller="Home" asp-action="RoomDetails" asp-route-roomName="@room.Name"
+                                           class="btn btn-outline-primary rounded-pill px-3 py-2 fw-medium">
+                                            รายละเอียด
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-door-closed fs-1 text-muted"></i>
+                        <p class="text-muted mt-2">ยังไม่มีข้อมูลประเภทห้องพักในระบบ</p>
+                    </div>
+                }
+            </div>
         </div>
-    </div>
-</div>
-
-<!-- Highlight Features Section -->
-<div class="row g-4 mb-5">
-    <div class="col-12 col-md-4">
-        <div class="card border-0 bg-light p-4 rounded-4 h-100">
-            <i class="bi bi-tag-fill text-primary fs-2 mb-3"></i>
-            <h5 class="fw-bold">โปรโมชั่นอัตโนมัติ</h5>
-            <p class="text-muted small mb-0">ระบบคำนวณส่วนลดให้อัตโนมัติทันทีเมื่อเข้าเงื่อนไข เช่น Long Stay 15% หรือ Early Bird 10%</p>
-        </div>
-    </div>
-    <div class="col-12 col-md-4">
-        <div class="card border-0 bg-light p-4 rounded-4 h-100">
-            <i class="bi bi-shield-check text-primary fs-2 mb-3"></i>
-            <h5 class="fw-bold">ชำระเงินปลอดภัย</h5>
-            <p class="text-muted small mb-0">รองรับทั้งสแกน QR Code พร้อมพย์ และบัตรเครดิต/เดบิต พร้อมรับ E-Voucher ยืนยันทันที</p>
-        </div>
-    </div>
-    <div class="col-12 col-md-4">
-        <div class="card border-0 bg-light p-4 rounded-4 h-100">
-            <i class="bi bi-clock-history text-primary fs-2 mb-3"></i>
-            <h5 class="fw-bold">Flash Sale 50%</h5>
-            <p class="text-muted small mb-0">โปรพิเศษหลัง 18:00 น. จองเข้าพักคืนนั้นเลยด้วยส่วนลดห้องหลุดจองทันที 50%</p>
-        </div>
-    </div>
-</div>
-
-
-
-
-
-
-@* @{
-    ViewData["Title"] = "Home Page";
-    Layout = "_HomeLayout";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div> *@
+                                            </div>

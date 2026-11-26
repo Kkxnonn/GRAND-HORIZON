@@ -1,0 +1,78 @@
+@model Suphitchaya_0301_L3.Viewmodels.FrontDeskViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Front Desk - ผังห้องพัก";
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="fw-bold mb-1">Front Desk - ผังห้องพัก</h2>
+            <p class="text-muted small mb-0">ตรวจสอบสถานะห้องพักแบบ Real-time แยกตามชั้น</p>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-success px-3 py-2">● พร้อมใช้งาน</span>
+            <span class="badge bg-warning text-dark px-3 py-2">● ทำความสะอาด</span>
+            <span class="badge bg-danger px-3 py-2">● มีผู้เข้าพัก</span>
+        </div>
+    </div>
+    
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 bg-primary text-white rounded-3">
+                <div class="small">รายการจองที่ยืนยันแล้ว</div>
+                <div class="fs-3 fw-bold">@(Model?.CheckInTodayCount ?? 0) รายการ</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm p-3 bg-success text-white rounded-3">
+                <div class="small">ห้องว่างพร้อมใช้งาน</div>
+                <div class="fs-3 fw-bold">@(Model?.AvailableRoomsCount ?? 0) ห้อง</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floor Grid Simulation -->
+    @if (Model != null && Model.Rooms.Any())
+    {
+        var floors = Model.Rooms.GroupBy(r => r.Floor).OrderBy(g => g.Key);
+        foreach (var floorGroup in floors)
+        {
+            <div class="card border-0 shadow-sm p-4 mb-3 rounded-4">
+                <h5 class="fw-bold mb-3 text-dark">ชั้น @floorGroup.Key</h5>
+                <div class="d-flex gap-3 flex-wrap">
+                    @foreach (var room in floorGroup)
+                    {
+                        var btnColor = "btn-outline-secondary";
+                        var statusText = room.Status;
+
+                        if (room.Status == "พร้อมใช้งาน")
+                        {
+                            btnColor = "btn-outline-success";
+                        }
+                        else if (room.Status.Contains("ทำความสะอาด"))
+                        {
+                            btnColor = "btn-outline-warning";
+                        }
+                        else if (room.Status.Contains("มีผู้เข้าพัก") || room.Status.Contains("ไม่ว่าง"))
+                        {
+                            btnColor = "btn-outline-danger";
+                        }
+
+                        <button class="btn @btnColor px-4 py-3 text-center" style="min-width: 110px;">
+                            <span class="fs-5 fw-bold d-block">@room.RoomNumber</span>
+                            <small class="d-block" style="font-size: 11px;">@statusText</small>
+                            <small class="text-muted d-block" style="font-size: 10px;">@(room.RoomType?.Name ?? "")</small>
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm p-4 text-center text-muted">
+            ไม่พบข้อมูลผังห้องพักในระบบ
+        </div>
+    }
+</div>

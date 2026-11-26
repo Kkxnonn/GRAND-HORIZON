@@ -1,19 +1,168 @@
+@model Suphitchaya_0301_L3.Viewmodels.AdminDashboardViewModel
 @{
-    Layout = "_AdminLayout";
-    ViewData["Title"] = "หน้าจัดการหลัก (Dashboard)";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Admin Dashboard";
 }
 
-<div class="row g-3 mb-4">
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm p-3 rounded-3">
-            <div class="text-muted small">รายการจองวันนี้</div>
-            <div class="fs-3 fw-bold text-primary">12 รายการ</div>
+<div class="container-fluid px-0">
+    
+    <!-- Welcome Banner -->
+    <div class="card border-0 shadow-sm p-4 mb-4 bg-white rounded-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h3 class="fw-bold text-dark mb-1">ยินดีต้อนรับสู่ระบบบริหารจัดการโรงแรม</h3>
+                <p class="text-muted small mb-0">GRAND HORIZON HOTEL & RESORT - ภาพรวมข้อมูลและสถานะระบบทั้งหมดในวันนี้</p>
+            </div>
+            <div>
+                <a asp-action="BookingList" class="btn btn-primary btn-sm px-3 rounded-pill">
+                    <i class="bi bi-calendar2-check me-1"></i> จัดการรายการจอง
+                </a>
+            </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card border-0 shadow-sm p-3 rounded-3">
-            <div class="text-muted small">ห้องพักว่าง</div>
-            <div class="fs-3 fw-bold text-success">8/25 ห้อง</div>
+
+    <!-- Stats Cards Row -->
+    <div class="row g-4 mb-4">
+        
+        <!-- การ์ดที่ 1: รายการจองทั้งหมด -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-muted small fw-semibold text-uppercase">รายการจองทั้งหมด</span>
+                        <h2 class="fw-bold text-dark mt-2 mb-0">@(Model?.TotalBookingsCount ?? 0)</h2>
+                        <span class="text-success small fw-semibold"><i class="bi bi-arrow-up-short"></i> +12% จากเดือนก่อน</span>
+                    </div>
+                    <div class="rounded-3 p-3 bg-primary-subtle text-primary">
+                        <i class="bi bi-calendar-check fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- การ์ดที่ 2: ห้องพักว่าง -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-muted small fw-semibold text-uppercase">ห้องพักว่างพร้อมใช้</span>
+                        <h2 class="fw-bold text-dark mt-2 mb-0">@(Model?.AvailableRoomsCount ?? 0) / @(Model?.TotalRoomsCount ?? 0)</h2>
+                        <span class="text-muted small">จากห้องพักทั้งหมด</span>
+                    </div>
+                    <div class="rounded-3 p-3 bg-success-subtle text-success">
+                        <i class="bi bi-door-open fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- การ์ดที่ 3: สมาชิกในระบบ -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-muted small fw-semibold text-uppercase">สมาชิกในระบบ</span>
+                        <h2 class="fw-bold text-dark mt-2 mb-0">@(Model?.TotalUsersCount ?? 0)</h2>
+                        <span class="text-success small fw-semibold"><i class="bi bi-person-plus"></i> ข้อมูลในระบบ</span>
+                    </div>
+                    <div class="rounded-3 p-3 bg-warning-subtle text-warning">
+                        <i class="bi bi-people fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- การ์ดที่ 4: รายได้รวมเดือนนี้ -->
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-muted small fw-semibold text-uppercase">รายได้รวมเดือนนี้</span>
+                        <h2 class="fw-bold text-success mt-2 mb-0">฿@((Model?.MonthlyRevenue ?? 0).ToString("N0"))</h2>
+                        <span class="text-success small fw-semibold"><i class="bi bi-graph-up-arrow"></i> อัปเดตเรียบร้อย</span>
+                    </div>
+                    <div class="rounded-3 p-3 bg-info-subtle text-info">
+                        <i class="bi bi-currency-dollar fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Bookings Table Section -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold text-dark mb-0">รายการจองล่าสุด (Recent Bookings)</h5>
+            <a asp-action="BookingList" class="btn btn-sm btn-outline-secondary px-3 rounded-pill bg-white">ดูทั้งหมด</a>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light text-secondary small text-uppercase">
+                    <tr>
+                        <th class="py-3">รหัสการจอง</th>
+                        <th class="py-3">ชื่อผู้เข้าพัก</th>
+                        <th class="py-3">ประเภทห้องพัก</th>
+                        <th class="py-3">วันเช็กอิน - เช็กเอาต์</th>
+                        <th class="py-3">ยอดชำระ</th>
+                        <th class="py-3">สถานะ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.RecentBookings.Any())
+                    {
+                        foreach (var item in Model.RecentBookings)
+                        {
+                            <tr>
+                                <td class="fw-bold text-dark">@item.BookingCode</td>
+                                <td>
+                                    <div class="fw-semibold text-dark">@item.GuestName</div>
+                                    <div class="text-muted" style="font-size: 11px;">@item.GuestEmail</div>
+                                </td>
+                                <td>
+                                    <span class="fw-medium text-dark">@(item.RoomType?.Name ?? "ห้องพัก")</span>
+                                    <div class="text-muted" style="font-size: 11px;">
+                                        @(item.Room != null ? $"ห้อง {item.Room.RoomNumber}" : "") (@item.NumberOfNights คืน)
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="small fw-semibold text-dark">@item.CheckInDate.ToString("dd MMM yyyy")</div>
+                                    <div class="text-muted" style="font-size: 11px;">ถึง @item.CheckOutDate.ToString("dd MMM yyyy")</div>
+                                </td>
+                                <td class="fw-bold text-primary">฿@item.TotalAmount.ToString("N0")</td>
+                                <td>
+                                    @if (item.Status == "ยืนยันแล้ว")
+                                    {
+                                        <span class="badge bg-success-subtle text-success px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-check-circle-fill me-1"></i> ยืนยันแล้ว
+                                        </span>
+                                    }
+                                    else if (item.Status == "รอชำระเงิน")
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-clock-fill me-1"></i> รอชำระเงิน
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary-subtle text-secondary px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            @item.Status
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">ยังไม่มีรายการจองในระบบ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
+
 </div>

@@ -1,0 +1,22 @@
+@model Suphitchaya_0301_L3.Viewmodels.Lab5Viewmodel;
+
+<div>
+    ชื่อ - นามสกุล = @Model.Name @Model.Lastname <br>
+    ไอดี = @Model.UserId <br>
+    รหัสผ่าน = @Model.Password <br>
+    ที่อยู่ = @Model.Address <br>
+    อายุ = @Model.Age <br>
+    ส่วนสูง = @Model.Hight <br>
+    น้ำหนัก = @Model.Weight <br>
+
+    <form action="Lab5" asp-asp-controller="Account">
+        <div>
+            UserId <input type="text" asp-for="UserId" class="form-control"/>
+        </div>
+        <div>
+            Password <input type="text" asp-for="Password" class="form-control"/>
+        </div>
+        <button type="submit">submit</button>
+    </form>
+</div>
+

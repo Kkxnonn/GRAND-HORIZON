@@ -1,0 +1,56 @@
+@model Suphitchaya_0301_L3.Viewmodels.RegisterViewModel
+
+@{
+    Layout = "_LoginLayout";
+    ViewData["Title"] = "สมัครสมาชิกสำเร็จ - GRAND HORIZON";
+}
+
+<div class="text-center py-3">
+
+    <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle mb-3" style="width: 72px; height: 72px;">
+        <i class="bi bi-check-circle-fill fs-1"></i>
+    </div>
+
+    <h3 class="auth-title mb-1 fw-bold text-dark">
+        สมัครสมาชิกสำเร็จ!
+    </h3>
+    <p class="text-muted small mb-4">
+        ยินดีต้อนรับเข้าสู่ครอบครัว GRAND HORIZON บัญชีของคุณถูกบันทึกเรียบร้อยแล้ว
+    </p>
+
+    <div class="card bg-light border-0 rounded-3 p-3 text-start mb-3">
+        <div class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-10">
+            <span class="text-muted small">ชื่อ-นามสกุล</span>
+            <span class="fw-semibold small text-dark">@Model.FullName</span>
+        </div>
+        <div class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-10">
+            <span class="text-muted small">อีเมล</span>
+            <span class="fw-semibold small text-dark">@Model.Email</span>
+        </div>
+        <div class="d-flex justify-content-between py-1 border-bottom border-secondary border-opacity-10">
+            <span class="text-muted small">เบอร์โทรศัพท์</span>
+            <span class="fw-semibold small text-dark">@(string.IsNullOrEmpty(Model.Phone) ? "-" : Model.Phone)</span>
+        </div>
+        <div class="d-flex justify-content-between py-1">
+            <span class="text-muted small">ระดับสมาชิกเริ่มต้น</span>
+            <span class="badge bg-primary-subtle text-primary fw-bold">Silver Member</span>
+        </div>
+    </div>
+
+    <div class="alert alert-success d-flex align-items-center gap-2 text-start small mb-4" role="alert">
+        <i class="bi bi-shield-check fs-5 flex-shrink-0 text-success"></i>
+        <div>
+            บันทึกข้อมูลสมาชิกลงฐานข้อมูล MySQL เรียบร้อยแล้ว ระบบเข้าสู่ระบบให้อัตโนมัติ
+        </div>
+    </div>
+
+    <div class="d-grid gap-2">
+        <a asp-controller="Booking" asp-action="MyBookings" class="btn btn-primary py-2 fw-semibold rounded-3 shadow-sm">
+            <i class="bi bi-journal-check me-1"></i> ไปที่หน้าการจองของฉัน
+        </a>
+        <a asp-controller="Home" asp-action="Rooms" class="btn btn-outline-secondary py-2 fw-semibold rounded-3">
+            <i class="bi bi-search me-1"></i> ดูห้องพัก & โปรโมชั่น
+        </a>
+    </div>
+
+</div>

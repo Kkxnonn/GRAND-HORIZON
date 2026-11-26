@@ -1,0 +1,323 @@
+@model Suphitchaya_0301_L3.Viewmodels.BookingCreateViewModel
+@{
+    Layout = "_BookingLayout";
+    ViewData["Title"] = "จองห้องพักและชำระเงิน";
+}
+
+<div class="container py-4">
+    <!-- Breadcrumb & Header -->
+    <div class="mb-4">
+        <a asp-controller="Home" asp-action="Rooms" class="text-decoration-none text-muted small d-inline-flex align-items-center gap-1 mb-2">
+            <i class="bi bi-arrow-left"></i> กลับไปหน้ารายการห้องพัก
+        </a>
+        <h3 class="fw-bold text-dark mb-1">จองห้องพัก & ชำระเงิน</h3>
+        <p class="text-muted small mb-0">กรอกรายละเอียดการเข้าพักและเลือกช่องทางชำระเงินเพื่อยืนยันการจองห้องพักของคุณ</p>
+    </div>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger py-2 px-3 small rounded-3 mb-4" role="alert">
+            <div asp-validation-summary="All" class="mb-0"></div>
+        </div>
+    }
+
+    <form asp-controller="Booking" asp-action="Create" method="post" id="bookingForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="RoomTypeId" id="hiddenRoomTypeId" />
+
+        <div class="row g-4">
+            <!-- LEFT COLUMN: Booking Details & Guest Info & Payment -->
+            <div class="col-12 col-lg-8">
+                
+                <!-- 1. ข้อมูลการเข้าพัก -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+                    <h5 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-calendar-check text-primary"></i> 1. กำหนดการเข้าพัก
+                    </h5>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small fw-semibold text-secondary">ประเภทห้องพัก <span class="text-danger">*</span></label>
+                            <select class="form-select rounded-3" id="roomTypeSelect" onchange="onRoomTypeChanged(this)">
+                                @foreach (var rt in Model.AvailableRoomTypes)
+                                {
+                                    <option value="@rt.Id" data-price="@rt.BasePrice" data-img="@rt.ImageUrl" data-name="@rt.Name" 
+                                            selected="@(rt.Id == Model.RoomTypeId)">
+                                        @rt.Name (฿@rt.BasePrice.ToString("N0") / คืน)
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label small fw-semibold text-secondary">เลือกห้องพัก (หรือให้ระบบจัดสรรอัตโนมัติ)</label>
+                            <select asp-for="SelectedRoomId" class="form-select rounded-3">
+                                <option value="">-- ระบบจัดสรรห้องว่างให้อัตโนมัติ --</option>
+                                @foreach (var rm in Model.AvailableRooms)
+                                {
+                                    <option value="@rm.Id">ห้อง @rm.RoomNumber (ชั้น @rm.Floor)</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label asp-for="CheckInDate" class="form-label small fw-semibold text-secondary">วันที่เช็กอิน <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control rounded-3" id="checkInInput" 
+                                   name="CheckInDate"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" 
+                                   value="@Model.CheckInDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" 
+                                   onchange="onCheckInDateChanged()" required />
+                            <span asp-validation-for="CheckInDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label asp-for="CheckOutDate" class="form-label small fw-semibold text-secondary">วันที่เช็กเอาต์ <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control rounded-3" id="checkOutInput" 
+                                   name="CheckOutDate"
+                                   min="@Model.CheckInDate.AddDays(1).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" 
+                                   value="@Model.CheckOutDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" 
+                                   onchange="recalculatePrice()" required />
+                            <span asp-validation-for="CheckOutDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label asp-for="NumberOfGuests" class="form-label small fw-semibold text-secondary">จำนวนผู้เข้าพัก (ท่าน) <span class="text-danger">*</span></label>
+                            <select asp-for="NumberOfGuests" class="form-select rounded-3" id="guestsSelect" onchange="recalculatePrice()">
+                                <option value="1">1 ท่าน</option>
+                                <option value="2" selected>2 ท่าน</option>
+                                <option value="3">3 ท่าน</option>
+                                <option value="4">4 ท่าน</option>
+                                <option value="5">5 ท่าน</option>
+                                <option value="6">6 ท่าน</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6 d-flex align-items-end">
+                            <div class="form-check p-3 bg-light rounded-3 w-100 mb-1">
+                                <input asp-for="BreakfastIncluded" class="form-check-input" type="checkbox" id="breakfastCheck" onchange="recalculatePrice()" />
+                                <label class="form-check-label small fw-semibold text-dark" for="breakfastCheck">
+                                    <i class="bi bi-egg-fried text-warning me-1"></i> รวมอาหารเช้าบุฟเฟต์นานาชาติ (+฿350 / ท่าน / คืน)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. ข้อมูลผู้เข้าพัก -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+                    <h5 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-person-vcard text-primary"></i> 2. ข้อมูลผู้เข้าพัก
+                    </h5>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label asp-for="GuestName" class="form-label small fw-semibold text-secondary">ชื่อ - นามสกุล <span class="text-danger">*</span></label>
+                            <input asp-for="GuestName" class="form-control rounded-3" placeholder="ระบุชื่อภาษาไทยหรืออังกฤษ" required />
+                            <span asp-validation-for="GuestName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label asp-for="GuestPhone" class="form-label small fw-semibold text-secondary">เบอร์โทรศัพท์ติดต่อ <span class="text-danger">*</span></label>
+                            <input asp-for="GuestPhone" class="form-control rounded-3" placeholder="เช่น 089-123-4567" required />
+                            <span asp-validation-for="GuestPhone" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="GuestEmail" class="form-label small fw-semibold text-secondary">อีเมลสำหรับรับเอกสารยืนยัน <span class="text-danger">*</span></label>
+                            <input asp-for="GuestEmail" type="email" class="form-control rounded-3" placeholder="example@email.com" required />
+                            <span asp-validation-for="GuestEmail" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="SpecialRequests" class="form-label small fw-semibold text-secondary">คำขอพิเศษเพิ่มเติม (ถ้ามี)</label>
+                            <textarea asp-for="SpecialRequests" class="form-control rounded-3" rows="2" placeholder="เช่น ขอห้องชั้นสูง, ขอเตียงคู่, เช็กอินช่วงดึก"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ช่องทางการชำระเงิน -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                    <h5 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-credit-card-2-front text-primary"></i> 3. ช่องทางชำระเงิน & บันทึกสถานะ Payment
+                    </h5>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <label class="payment-method-card p-3 border rounded-3 text-center d-block cursor-pointer">
+                                <input type="radio" asp-for="PaymentMethod" value="พร้อมเพย์ QR" class="form-check-input mb-2" checked />
+                                <div class="fw-semibold small text-dark"><i class="bi bi-qr-code text-primary fs-5 d-block mb-1"></i>พร้อมเพย์ QR</div>
+                                <span class="text-muted" style="font-size: 11px;">สแกนชำระทันที</span>
+                            </label>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="payment-method-card p-3 border rounded-3 text-center d-block cursor-pointer">
+                                <input type="radio" asp-for="PaymentMethod" value="บัตรเครดิต" class="form-check-input mb-2" />
+                                <div class="fw-semibold small text-dark"><i class="bi bi-credit-card text-success fs-5 d-block mb-1"></i>บัตรเครดิต / เดบิต</div>
+                                <span class="text-muted" style="font-size: 11px;">Visa, Mastercard, JCB</span>
+                            </label>
+                        </div>
+
+                        <div class="col-12 col-md-4">
+                            <label class="payment-method-card p-3 border rounded-3 text-center d-block cursor-pointer">
+                                <input type="radio" asp-for="PaymentMethod" value="โอนเงินผ่านธนาคาร" class="form-check-input mb-2" />
+                                <div class="fw-semibold small text-dark"><i class="bi bi-bank text-info fs-5 d-block mb-1"></i>โอนผ่านธนาคาร</div>
+                                <span class="text-muted" style="font-size: 11px;">แนบสลิปโอนเงิน</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info d-flex align-items-center gap-2 mt-3 small mb-0 rounded-3">
+                        <i class="bi bi-shield-check fs-5 text-info"></i>
+                        <div>
+                            ระบบจะบันทึกสถานะ Payment และเปลี่ยนสถานะห้องพักในระบบ <strong>Room Management</strong> เป็น <strong>"ไม่ว่าง (มีผู้เข้าพัก)"</strong> โดยอัตโนมัติ
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Price Summary Card -->
+            <div class="col-12 col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white sticky-top" style="top: 100px;">
+                    <h5 class="fw-bold text-dark mb-3">สรุปรายการจอง</h5>
+
+                    <!-- Room Image Preview -->
+                    <img id="roomPreviewImg" src="@(Model.RoomImageUrl ?? "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200")" 
+                         class="img-fluid rounded-3 mb-3 object-fit-cover w-100" style="height: 160px;" alt="Room Preview" />
+
+                    <h6 class="fw-bold text-dark mb-1" id="roomPreviewName">@(Model.RoomTypeName ?? "Deluxe Ocean View")</h6>
+                    <div class="text-muted small mb-2" id="roomPreviewPriceText">฿@Model.RoomPricePerNight.ToString("N0") / คืน</div>
+                    
+                    <div class="badge bg-success-subtle text-success border border-success-subtle rounded-pill py-2 px-3 w-100 text-center mb-3">
+                        <i class="bi bi-shield-check me-1"></i> ราคาห้องพักเท่ากันทุกวัน ไม่มีบวกเพิ่ม
+                    </div>
+
+                    <hr class="opacity-25" />
+
+                    <!-- Price Calculations -->
+                    <div class="d-flex justify-content-between small text-secondary mb-2">
+                        <span>เช็กอิน - เช็กเอาต์:</span>
+                        <span class="fw-semibold text-dark" id="displayDateRange">-</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between small text-secondary mb-2">
+                        <span>จำนวนคืนที่พัก:</span>
+                        <span class="fw-semibold text-dark" id="displayNights">1 คืน</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between small text-secondary mb-2">
+                        <span>ค่าห้องพัก (<span id="displayRateCalc">฿0 x 1 คืน</span>):</span>
+                        <span class="fw-semibold text-dark" id="displayRoomCost">฿0</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between small text-secondary mb-3">
+                        <span>ค่าอาหารเช้า:</span>
+                        <span class="fw-semibold text-dark" id="displayBreakfastCost">฿0</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between small text-secondary mb-3">
+                        <span>ภาษีและค่าบริการ (รวมในราคา):</span>
+                        <span class="text-success fw-semibold">ฟรี</span>
+                    </div>
+
+                    <hr class="opacity-25" />
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fw-bold text-dark">ราคารวมทั้งสิ้น:</span>
+                        <span class="fs-4 fw-bold text-primary" id="displayTotalAmount">฿0</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm">
+                        <i class="bi bi-lock-fill me-1"></i> ยืนยันการจองและชำระเงิน
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            <i class="bi bi-shield-lock-fill text-success"></i> ชำระเงินปลอดภัยด้วยระบบ SSL Encryption 256-bit
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    let currentBasePrice = @Model.RoomPricePerNight;
+
+    function onRoomTypeChanged(selectElem) {
+        const selectedOpt = selectElem.options[selectElem.selectedIndex];
+        const price = parseFloat(selectedOpt.getAttribute('data-price')) || 2800;
+        const img = selectedOpt.getAttribute('data-img');
+        const name = selectedOpt.getAttribute('data-name');
+        const id = selectedOpt.value;
+
+        document.getElementById('hiddenRoomTypeId').value = id;
+        document.getElementById('roomPreviewName').innerText = name;
+        document.getElementById('roomPreviewPriceText').innerText = '฿' + price.toLocaleString() + ' / คืน';
+        if (img) {
+            document.getElementById('roomPreviewImg').src = img;
+        }
+
+        currentBasePrice = price;
+        recalculatePrice();
+    }
+
+    function onCheckInDateChanged() {
+        const inInput = document.getElementById('checkInInput');
+        const outInput = document.getElementById('checkOutInput');
+        if (!inInput.value) return;
+
+        const checkIn = new Date(inInput.value);
+        const nextDay = new Date(checkIn);
+        nextDay.setDate(nextDay.getDate() + 1);
+
+        const nextDayStr = nextDay.toISOString().split('T')[0];
+        outInput.min = nextDayStr;
+
+        if (!outInput.value || new Date(outInput.value) <= checkIn) {
+            outInput.value = nextDayStr;
+        }
+
+        recalculatePrice();
+    }
+
+    function recalculatePrice() {
+        const inVal = document.getElementById('checkInInput').value;
+        const outVal = document.getElementById('checkOutInput').value;
+
+        if (!inVal || !outVal) return;
+
+        const checkIn = new Date(inVal);
+        const checkOut = new Date(outVal);
+        let nights = Math.round((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+        if (isNaN(nights) || nights < 1) nights = 1;
+
+        const guests = parseInt(document.getElementById('guestsSelect').value) || 2;
+        const hasBreakfast = document.getElementById('breakfastCheck').checked;
+
+        // ราคาเท่ากันทุกวัน: คำนวณจาก BasePrice x จำนวนคืนตรงๆ
+        const roomCost = currentBasePrice * nights;
+        const breakfastCost = hasBreakfast ? (350 * guests * nights) : 0;
+        const total = roomCost + breakfastCost;
+
+        // Formatting display
+        const formatDate = (d) => {
+            const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            return d.getDate() + ' ' + months[d.getMonth()];
+        };
+
+        const rangeStr = formatDate(checkIn) + ' - ' + formatDate(checkOut);
+        document.getElementById('displayDateRange').innerText = rangeStr;
+        document.getElementById('displayNights').innerText = nights + ' คืน';
+        document.getElementById('displayRateCalc').innerText = '฿' + currentBasePrice.toLocaleString() + ' x ' + nights + ' คืน';
+        document.getElementById('displayRoomCost').innerText = '฿' + roomCost.toLocaleString();
+        document.getElementById('displayBreakfastCost').innerText = '฿' + breakfastCost.toLocaleString();
+        document.getElementById('displayTotalAmount').innerText = '฿' + total.toLocaleString();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        onCheckInDateChanged();
+    });
+</script>

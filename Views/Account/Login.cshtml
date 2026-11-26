@@ -1,52 +1,229 @@
+@model Suphitchaya_0301_L3.Viewmodels.LoginViewModel
 @{
     Layout = "_LoginLayout";
-    ViewData["Title"] = "เข้าสู่ระบบ";
+    ViewData["Title"] = "เข้าสู่ระบบ - GRAND HORIZON";
 }
 
-<div class="mb-4 text-center">
-    <h4 class="fw-bold text-dark">เข้าสู่ระบบ</h4>
-    <p class="text-muted small">กรอกอีเมลและรหัสผ่านเพื่อเข้าสู่ระบบ</p>
+<style>
+    .auth-header {
+        margin-bottom: 1.75rem;
+    }
+    .auth-title {
+        font-weight: 800;
+        color: #101d38;
+        letter-spacing: -0.5px;
+    }
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.12);
+    }
+    .input-group-text {
+        color: #64748b;
+    }
+    .btn-login-submit {
+        background: linear-gradient(135deg, #101d38 0%, #1769ff 100%);
+        border: none;
+        color: white;
+        padding: 12px;
+        font-weight: 700;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+    }
+    .btn-login-submit:hover {
+        background: linear-gradient(135deg, #0a1324 0%, #0d5be3 100%);
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(23, 105, 255, 0.25);
+    }
+    .demo-account-box {
+        background-color: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+</style>
+
+<div class="auth-header text-center">
+    <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mb-3" style="width: 56px; height: 56px;">
+        <i class="bi bi-shield-lock-fill fs-3"></i>
+    </div>
+    <h3 class="auth-title mb-1">เข้าสู่ระบบ</h3>
+    <p class="text-muted small mb-0">ยินดีต้อนรับกลับสู่ GRAND HORIZON HOTEL & RESORT</p>
 </div>
 
 <form asp-controller="Account" asp-action="Login" method="post">
-    <!-- Email / Username Input -->
-    <div class="mb-3">
-        <label class="form-label fw-medium text-secondary small">อีเมลผู้ใช้งาน</label>
-        <div class="input-group">
-            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
-            <input type="email" name="email" class="form-control bg-light border-start-0" placeholder="name@example.com" required>
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger d-flex align-items-center small py-2 px-3 rounded-3 mb-3" role="alert">
+            <i class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2 fs-6"></i>
+            <div>@ViewBag.Error</div>
         </div>
+    }
+
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+    <!-- Email -->
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label fw-semibold text-secondary small">
+            อีเมลผู้ใช้งาน <span class="text-danger">*</span>
+        </label>
+        <div class="input-group">
+            <span class="input-group-text bg-light border-end-0">
+                <i class="bi bi-envelope"></i>
+            </span>
+            <input asp-for="Email" type="email" class="form-control bg-light border-start-0 ps-0" placeholder="เช่น name@example.com" autofocus required />
+        </div>
+        <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
     </div>
 
-    <!-- Password Input -->
+    <!-- Password -->
     <div class="mb-3">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-            <label class="form-label fw-medium text-secondary small mb-0">รหัสผ่าน</label>
-            <a href="#" class="text-decoration-none small text-primary">ลืมรหัสผ่าน?</a>
+        <div class="d-flex justify-content-between align-items-center">
+            <label asp-for="Password" class="form-label fw-semibold text-secondary small mb-1">
+                รหัสผ่าน <span class="text-danger">*</span>
+            </label>
         </div>
         <div class="input-group">
-            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-lock"></i></span>
-            <input type="password" name="password" class="form-control bg-light border-start-0" placeholder="••••••••" required>
+            <span class="input-group-text bg-light border-end-0">
+                <i class="bi bi-lock"></i>
+            </span>
+            <input asp-for="Password" type="password" id="loginPassword" class="form-control bg-light border-start-0 border-end-0 ps-0" placeholder="กรอกรหัสผ่านของคุณ" required />
+            <button class="btn btn-light border border-start-0 text-secondary bg-light" type="button" onclick="togglePasswordVisibility('loginPassword', this)">
+                <i class="bi bi-eye"></i>
+            </button>
         </div>
+        <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
     </div>
 
     <!-- Remember Me -->
-    <div class="form-check mb-4">
-        <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
-        <label class="form-check-label small text-secondary" for="rememberMe">
-            จดจำการเข้าสู่ระบบ
-        </label>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+            <input asp-for="RememberMe" class="form-check-input" id="rememberMeCheck" />
+            <label class="form-check-label small text-muted" for="rememberMeCheck">
+                จดจำการเข้าสู่ระบบ
+            </label>
+        </div>
+        <a href="#" class="text-decoration-none small text-muted">ลืมรหัสผ่าน?</a>
     </div>
 
     <!-- Submit Button -->
-    <button type="submit" class="btn btn-brand w-100 mb-3">
-        เข้าสู่ระบบ <i class="bi bi-box-arrow-in-right ms-1"></i>
+    <button type="submit" class="btn btn-login-submit w-100 mb-3 d-flex align-items-center justify-content-center gap-2">
+        <span>เข้าสู่ระบบ</span>
+        <i class="bi bi-arrow-right"></i>
     </button>
 </form>
 
+<!-- Demo Accounts Helper -->
+<div class="demo-account-box text-muted mb-4">
+    <div class="fw-bold text-dark mb-2 d-flex align-items-center justify-content-between">
+        <span><i class="bi bi-shield-check text-primary me-1"></i> บัญชีทดสอบในระบบ (MySQL):</span>
+        <span class="badge bg-primary-subtle text-primary" style="font-size: 10px;">คลิกเพื่อกรอกอัตโนมัติ</span>
+    </div>
+
+    <!-- 1. ผู้ดูแลระบบ (System Administrator) -->
+    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+        <span>⚙️ <strong>แอดมิน:</strong></span>
+        <span>
+            <a href="javascript:void(0)" onclick="fillLogin('admin@grandhorizon.com', '123456')" class="text-decoration-none">
+                <code>admin@grandhorizon.com</code> / <code>123456</code>
+            </a>
+        </span>
+    </div>
+
+    <!-- 2. เจ้าของกิจการ (Executive) -->
+    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+        <span>👑 <strong>เจ้าของกิจการ:</strong></span>
+        <span>
+            <a href="javascript:void(0)" onclick="fillLogin('executive@grandhorizon.com', '123456')" class="text-decoration-none">
+                <code>executive@grandhorizon.com</code> / <code>123456</code>
+            </a>
+        </span>
+    </div>
+
+    <!-- 3. ผู้จัดการโรงแรม (Manager) -->
+    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+        <span>👔 <strong>ผู้จัดการ:</strong></span>
+        <span>
+            <a href="javascript:void(0)" onclick="fillLogin('manager@grandhorizon.com', '123456')" class="text-decoration-none">
+                <code>manager@grandhorizon.com</code> / <code>123456</code>
+            </a>
+        </span>
+    </div>
+
+    <!-- 4. พนักงานต้อนรับ (Front Desk) -->
+    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+        <span>🛎️ <strong>พนักงานต้อนรับ:</strong></span>
+        <span>
+            <a href="javascript:void(0)" onclick="fillLogin('frontdesk@grandhorizon.com', '123456')" class="text-decoration-none">
+                <code>frontdesk@grandhorizon.com</code> / <code>123456</code>
+            </a>
+        </span>
+    </div>
+
+    <!-- 5. แผนกแม่บ้าน (Housekeeping) -->
+    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+        <span>🧹 <strong>แผนกแม่บ้าน:</strong></span>
+        <span>
+            <a href="javascript:void(0)" onclick="fillLogin('housekeeping@grandhorizon.com', '123456')" class="text-decoration-none">
+                <code>housekeeping@grandhorizon.com</code> / <code>123456</code>
+            </a>
+        </span>
+    </div>
+
+    <!-- 6. ฝ่ายการเงิน (Finance) -->
+    <div class="d-flex justify-content-between align-items-center py-1 border-bottom">
+        <span>💳 <strong>ฝ่ายการเงิน:</strong></span>
+        <span>
+            <a href="javascript:void(0)" onclick="fillLogin('finance@grandhorizon.com', '123456')" class="text-decoration-none">
+                <code>finance@grandhorizon.com</code> / <code>123456</code>
+            </a>
+        </span>
+    </div>
+
+    <!-- 7. สมาชิกทั่วไป (Member) -->
+    <div class="d-flex justify-content-between align-items-center py-1">
+        <span>👤 <strong>สมาชิกทั่วไป:</strong></span>
+        <span>
+            <a href="javascript:void(0)" onclick="fillLogin('member@example.com', '123456')" class="text-decoration-none">
+                <code>member@example.com</code> / <code>123456</code>
+            </a>
+        </span>
+    </div>
+</div>
+
 <div class="text-center pt-3 border-top">
     <p class="mb-0 small text-muted">
-        ยังไม่มีบัญชีสมาชิก? 
-        <a asp-controller="Account" asp-action="Register" class="fw-semibold text-primary text-decoration-none">สมัครสมาชิก</a>
+        ยังไม่มีบัญชีสมาชิก?
+        <a asp-controller="Account" asp-action="Register" class="fw-bold text-primary text-decoration-none ms-1">
+            สมัครสมาชิกใหม่ <i class="bi bi-arrow-right-short"></i>
+        </a>
     </p>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function fillLogin(email, password) {
+            const emailInput = document.querySelector('input[type="email"]');
+            const passwordInput = document.getElementById('loginPassword');
+            if (emailInput) emailInput.value = email;
+            if (passwordInput) passwordInput.value = password;
+        }
+
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = "password";
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+}

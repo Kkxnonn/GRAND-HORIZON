@@ -1,59 +1,168 @@
+@model Suphitchaya_0301_L3.Viewmodels.RegisterViewModel
 @{
     Layout = "_LoginLayout";
-    ViewData["Title"] = "สมัครสมาชิก";
+    ViewData["Title"] = "สมัครสมาชิก - GRAND HORIZON";
 }
 
-<div class="mb-4 text-center">
-    <h4 class="fw-bold text-dark">สมัครสมาชิกใหม่</h4>
-    <p class="text-muted small">รับสิทธิประโยชน์และส่วนลดพิเศษสำหรับสมาชิก</p>
+<style>
+    .auth-header {
+        margin-bottom: 1.5rem;
+    }
+    .auth-title {
+        font-weight: 800;
+        color: #101d38;
+        letter-spacing: -0.5px;
+    }
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.12);
+    }
+    .input-group-text {
+        color: #64748b;
+    }
+    .btn-register-submit {
+        background: linear-gradient(135deg, #101d38 0%, #1769ff 100%);
+        border: none;
+        color: white;
+        padding: 12px;
+        font-weight: 700;
+        border-radius: 10px;
+        transition: all 0.25s ease;
+    }
+    .btn-register-submit:hover {
+        background: linear-gradient(135deg, #0a1324 0%, #0d5be3 100%);
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(23, 105, 255, 0.25);
+    }
+</style>
+
+<div class="auth-header text-center">
+    <div class="d-inline-flex align-items-center justify-content-center bg-primary-subtle text-primary rounded-circle mb-3" style="width: 56px; height: 56px;">
+        <i class="bi bi-person-plus-fill fs-3"></i>
+    </div>
+    <h3 class="auth-title mb-1">สร้างบัญชีสมาชิกใหม่</h3>
+    <p class="text-muted small mb-0">ร่วมเป็นสมาชิกเพื่อรับสิทธิพิเศษและคะแนนสะสมกับเรา</p>
 </div>
 
 <form asp-controller="Account" asp-action="Register" method="post">
-    <!-- Full Name Input -->
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+    <!-- FullName -->
     <div class="mb-3">
-        <label class="form-label fw-medium text-secondary small">ชื่อ - นามสกุล</label>
+        <label asp-for="FullName" class="form-label fw-semibold text-secondary small">
+            ชื่อ - นามสกุล <span class="text-danger">*</span>
+        </label>
         <div class="input-group">
-            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-person"></i></span>
-            <input type="text" name="fullName" class="form-control bg-light border-start-0" placeholder="สมชาย ใจดี" required>
+            <span class="input-group-text bg-light border-end-0">
+                <i class="bi bi-person"></i>
+            </span>
+            <input asp-for="FullName" class="form-control bg-light border-start-0 ps-0" placeholder="เช่น คุณสมชาย ใจดี" required />
         </div>
+        <span asp-validation-for="FullName" class="text-danger small d-block mt-1"></span>
     </div>
 
-    <!-- Email Input -->
+    <!-- Email -->
     <div class="mb-3">
-        <label class="form-label fw-medium text-secondary small">อีเมล</label>
+        <label asp-for="Email" class="form-label fw-semibold text-secondary small">
+            อีเมล <span class="text-danger">*</span>
+        </label>
         <div class="input-group">
-            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
-            <input type="email" name="email" class="form-control bg-light border-start-0" placeholder="name@example.com" required>
+            <span class="input-group-text bg-light border-end-0">
+                <i class="bi bi-envelope"></i>
+            </span>
+            <input asp-for="Email" type="email" class="form-control bg-light border-start-0 ps-0" placeholder="name@example.com" required />
         </div>
+        <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
     </div>
 
-    <!-- Password Input -->
+    <!-- Phone -->
     <div class="mb-3">
-        <label class="form-label fw-medium text-secondary small">รหัสผ่าน</label>
+        <label asp-for="Phone" class="form-label fw-semibold text-secondary small">
+            เบอร์โทรศัพท์ติดต่อ
+        </label>
         <div class="input-group">
-            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-lock"></i></span>
-            <input type="password" name="password" class="form-control bg-light border-start-0" placeholder="อย่างน้อย 8 ตัวอักษร" required>
+            <span class="input-group-text bg-light border-end-0">
+                <i class="bi bi-telephone"></i>
+            </span>
+            <input asp-for="Phone" type="tel" class="form-control bg-light border-start-0 ps-0" placeholder="08X-XXX-XXXX" />
         </div>
+        <span asp-validation-for="Phone" class="text-danger small d-block mt-1"></span>
     </div>
 
-    <!-- Confirm Password Input -->
-    <div class="mb-4">
-        <label class="form-label fw-medium text-secondary small">ยืนยันรหัสผ่าน</label>
+    <!-- Password -->
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label fw-semibold text-secondary small">
+            รหัสผ่าน <span class="text-danger">*</span>
+        </label>
         <div class="input-group">
-            <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-check2-circle"></i></span>
-            <input type="password" name="confirmPassword" class="form-control bg-light border-start-0" placeholder="กรอกรหัสผ่านอีกครั้ง" required>
+            <span class="input-group-text bg-light border-end-0">
+                <i class="bi bi-lock"></i>
+            </span>
+            <input asp-for="Password" type="password" id="regPassword" class="form-control bg-light border-start-0 border-end-0 ps-0" placeholder="อย่างน้อย 6 ตัวอักษร" required />
+            <button class="btn btn-light border border-start-0 text-secondary bg-light" type="button" onclick="togglePasswordVisibility('regPassword', this)">
+                <i class="bi bi-eye"></i>
+            </button>
         </div>
+        <span asp-validation-for="Password" class="text-danger small d-block mt-1"></span>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="mb-3">
+        <label asp-for="ConfirmPassword" class="form-label fw-semibold text-secondary small">
+            ยืนยันรหัสผ่าน <span class="text-danger">*</span>
+        </label>
+        <div class="input-group">
+            <span class="input-group-text bg-light border-end-0">
+                <i class="bi bi-shield-check"></i>
+            </span>
+            <input asp-for="ConfirmPassword" type="password" id="regConfirmPassword" class="form-control bg-light border-start-0 border-end-0 ps-0" placeholder="กรอกรหัสผ่านอีกครั้ง" required />
+            <button class="btn btn-light border border-start-0 text-secondary bg-light" type="button" onclick="togglePasswordVisibility('regConfirmPassword', this)">
+                <i class="bi bi-eye"></i>
+            </button>
+        </div>
+        <span asp-validation-for="ConfirmPassword" class="text-danger small d-block mt-1"></span>
+    </div>
+
+    <!-- Terms -->
+    <div class="form-check mb-4">
+        <input asp-for="AgreeToTerms" class="form-check-input" id="termsCheck" required />
+        <label class="form-check-label small text-muted" for="termsCheck">
+            ฉันยอมรับ <a href="#" class="text-primary text-decoration-none">เงื่อนไขการให้บริการ</a> และ <a href="#" class="text-primary text-decoration-none">นโยบายความเป็นส่วนตัว</a>
+        </label>
     </div>
 
     <!-- Submit Button -->
-    <button type="submit" class="btn btn-brand w-100 mb-3">
-        ยืนยันการสมัครสมาชิก <i class="bi bi-person-plus ms-1"></i>
+    <button type="submit" class="btn btn-register-submit w-100 mb-3 d-flex align-items-center justify-content-center gap-2">
+        <i class="bi bi-person-check-fill"></i>
+        <span>ยืนยันการสมัครสมาชิก</span>
     </button>
 </form>
 
 <div class="text-center pt-3 border-top">
     <p class="mb-0 small text-muted">
-        มีบัญชีผู้ใช้อยู่แล้ว? 
-        <a asp-controller="Account" asp-action="Login" class="fw-semibold text-primary text-decoration-none">เข้าสู่ระบบ</a>
+        มีบัญชีสมาชิกอยู่แล้ว?
+        <a asp-controller="Account" asp-action="Login" class="fw-bold text-primary text-decoration-none ms-1">
+            เข้าสู่ระบบ <i class="bi bi-box-arrow-in-right"></i>
+        </a>
     </p>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePasswordVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = "password";
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+}

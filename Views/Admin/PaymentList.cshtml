@@ -1,0 +1,166 @@
+@model IEnumerable<Suphitchaya_0301_L3.Models.Payment>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "ตรวจสอบการชำระเงิน";
+}
+
+<div class="container-fluid px-0">
+    
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h4 class="fw-bold text-dark mb-1">ตรวจสอบและจัดการการชำระเงิน (Payments)</h4>
+            <p class="text-muted small mb-0">ตรวจสอบหลักฐาน ยอดเงิน และอนุมัติสถานะการชำระเงิน พร้อมซิงค์สถานะห้องพัก (@(Model?.Count() ?? 0) รายการทั้งหมด)</p>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 small py-2.5 px-3 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show rounded-3 small py-2.5 px-3 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Payment Table Card -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light text-secondary small text-uppercase">
+                    <tr>
+                        <th class="py-3">รหัสชำระ / วันเวลาที่ชำระ</th>
+                        <th class="py-3">รหัสการจอง & ห้องพัก</th>
+                        <th class="py-3">ชื่อผู้ชำระเงิน</th>
+                        <th class="py-3">ยอดชำระ</th>
+                        <th class="py-3">ช่องทาง</th>
+                        <th class="py-3">สถานะ Payment</th>
+                        <th class="py-3 text-end">จัดการสถานะ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var payment in Model)
+                        {
+                            var booking = payment.Booking;
+                            var room = booking?.Room;
+
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">@payment.PaymentCode</div>
+                                    <div class="text-muted" style="font-size: 11px;">
+                                        <i class="bi bi-clock me-1"></i> @payment.PaymentDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm น.")
+                                    </div>
+                                    @if (payment.ApprovedAt.HasValue)
+                                    {
+                                        <div class="text-success" style="font-size: 10px;">
+                                            <i class="bi bi-check2"></i> อนุมัติเมื่อ @payment.ApprovedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm น.")
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="text-primary fw-semibold">@(booking?.BookingCode ?? "-")</span>
+                                    <div class="text-muted" style="font-size: 11px;">
+                                        @(booking?.RoomType?.Name ?? "-")
+                                        @if (room != null)
+                                        {
+                                            <span class="badge bg-primary-subtle text-primary ms-1">ห้อง @room.RoomNumber</span>
+                                        }
+                                    </div>
+                                    <div class="text-muted" style="font-size: 10px;">
+                                        จองเมื่อ: @(booking != null ? booking.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm น.") : "-")
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark">@payment.PayerName</div>
+                                    <div class="text-muted" style="font-size: 11px;">@(booking?.GuestEmail ?? "-")</div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-success fs-6">฿@payment.Amount.ToString("N0")</div>
+                                    @if (booking != null)
+                                    {
+                                        <div class="text-muted" style="font-size: 10px;">
+                                            พัก @booking.NumberOfNights คืน (@booking.CheckInDate.ToString("dd MMM") - @booking.CheckOutDate.ToString("dd MMM"))
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">
+                                        <i class="bi bi-credit-card me-1"></i> @payment.PaymentMethod
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (payment.Status == "อนุมัติ")
+                                    {
+                                        <span class="badge bg-success-subtle text-success px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-check-circle-fill me-1"></i> อนุมัติแล้ว
+                                        </span>
+                                    }
+                                    else if (payment.Status == "รอตรวจสอบ")
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-clock-fill me-1"></i> รอตรวจสอบ
+                                        </span>
+                                    }
+                                    else if (payment.Status == "ปฏิเสธ")
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-x-circle-fill me-1"></i> ปฏิเสธแล้ว
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary-subtle text-secondary px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            @payment.Status
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        @if (payment.Status != "อนุมัติ")
+                                        {
+                                            <form asp-controller="Admin" asp-action="UpdatePaymentStatus" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="paymentId" value="@payment.Id" />
+                                                <input type="hidden" name="status" value="อนุมัติ" />
+                                                <button type="submit" class="btn btn-sm btn-success px-2.5" title="อนุมัติการชำระเงินและเปลี่ยนสถานะห้องพักเป็นไม่ว่าง">
+                                                    <i class="bi bi-check-lg"></i> อนุมัติ
+                                                </button>
+                                            </form>
+                                        }
+
+                                        @if (payment.Status != "ปฏิเสธ")
+                                        {
+                                            <form asp-controller="Admin" asp-action="UpdatePaymentStatus" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="paymentId" value="@payment.Id" />
+                                                <input type="hidden" name="status" value="ปฏิเสธ" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger px-2" title="ปฏิเสธการชำระเงิน">
+                                                    <i class="bi bi-x-lg"></i> ปฏิเสธ
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">ไม่พบข้อมูลรายการชำระเงินในระบบ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,153 @@
+@model IEnumerable<Suphitchaya_0301_L3.Models.Room>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Housekeeping - ผังงานทำความสะอาดห้องพัก";
+}
+
+<style>
+    .room-tile {
+        border-radius: 14px;
+        transition: all 0.2s;
+        border: 1px solid #e2e8f0;
+    }
+    .room-tile:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+</style>
+
+<div class="container-fluid px-0">
+
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h4 class="fw-bold text-dark mb-1">
+                <i class="bi bi-stars text-warning me-2"></i>แผนกแม่บ้าน (Housekeeping Operations)
+            </h4>
+            <p class="text-muted small mb-0">ตรวจสอบและอัปเดตสถานะความสะอาดห้องพักทั้ง 50 ห้องแบบ Real-time</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill">
+                ● พร้อมใช้งาน: @(ViewBag.ReadyCount ?? 0)
+            </span>
+            <span class="badge bg-warning-subtle text-warning border border-warning px-3 py-2 rounded-pill">
+                ● ทำความสะอาด: @(ViewBag.CleaningCount ?? 0)
+            </span>
+            <span class="badge bg-danger-subtle text-danger border border-danger px-3 py-2 rounded-pill">
+                ● มีผู้เข้าพัก: @(ViewBag.OccupiedCount ?? 0)
+            </span>
+            <span class="badge bg-secondary-subtle text-secondary border border-secondary px-3 py-2 rounded-pill">
+                ● ซ่อมบำรุง: @(ViewBag.MaintenanceCount ?? 0)
+            </span>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 small py-2.5 px-3 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Floor Grouping -->
+    @if (Model != null && Model.Any())
+    {
+        var floors = Model.GroupBy(r => r.Floor).OrderBy(g => g.Key);
+
+        foreach (var floorGroup in floors)
+        {
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h5 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-layers text-primary me-2"></i>ชั้น @floorGroup.Key
+                    </h5>
+                    <span class="badge bg-light text-secondary border">@floorGroup.Count() ห้องพัก</span>
+                </div>
+
+                <div class="row g-3">
+                    @foreach (var room in floorGroup)
+                    {
+                        var badgeClass = "bg-secondary-subtle text-secondary";
+                        var borderAccent = "border-secondary";
+
+                        if (room.Status == "พร้อมใช้งาน")
+                        {
+                            badgeClass = "bg-success-subtle text-success border-success";
+                            borderAccent = "border-top border-4 border-success";
+                        }
+                        else if (room.Status == "ทำความสะอาด" || room.Status.Contains("รอ"))
+                        {
+                            badgeClass = "bg-warning-subtle text-dark border-warning";
+                            borderAccent = "border-top border-4 border-warning";
+                        }
+                        else if (room.Status == "ไม่ว่าง (มีผู้เข้าพัก)")
+                        {
+                            badgeClass = "bg-danger-subtle text-danger border-danger";
+                            borderAccent = "border-top border-4 border-danger";
+                        }
+                        else if (room.Status.Contains("ซ่อม"))
+                        {
+                            badgeClass = "bg-secondary-subtle text-secondary border-secondary";
+                            borderAccent = "border-top border-4 border-secondary";
+                        }
+
+                        <div class="col-12 col-sm-6 col-md-4 col-xl-3">
+                            <div class="room-tile p-3 bg-white h-100 d-flex flex-column justify-content-between @borderAccent">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <div class="fs-5 fw-bold text-dark">ห้อง @room.RoomNumber</div>
+                                        <span class="badge @badgeClass rounded-pill" style="font-size: 11px;">
+                                            @room.Status
+                                        </span>
+                                    </div>
+                                    <div class="text-muted small mb-3">
+                                        <i class="bi bi-tag me-1"></i> @(room.RoomType?.Name ?? "-")
+                                    </div>
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="pt-2 border-top d-flex gap-1 flex-wrap">
+                                    <form asp-controller="Housekeeping" asp-action="UpdateStatus" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="roomId" value="@room.Id" />
+                                        <input type="hidden" name="status" value="พร้อมใช้งาน" />
+                                        <button type="submit" class="btn btn-sm btn-outline-success px-2 py-1" style="font-size: 11px;" title="ทำความสะอาดเสร็จแล้ว">
+                                            <i class="bi bi-check-lg"></i> สะอาดแล้ว
+                                        </button>
+                                    </form>
+
+                                    <form asp-controller="Housekeeping" asp-action="UpdateStatus" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="roomId" value="@room.Id" />
+                                        <input type="hidden" name="status" value="ทำความสะอาด" />
+                                        <button type="submit" class="btn btn-sm btn-outline-warning px-2 py-1 text-dark" style="font-size: 11px;" title="เริ่มทำความสะอาด">
+                                            <i class="bi bi-stars"></i> ทำความสะอาด
+                                        </button>
+                                    </form>
+
+                                    <form asp-controller="Housekeeping" asp-action="UpdateStatus" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="roomId" value="@room.Id" />
+                                        <input type="hidden" name="status" value="ซ่อมบำรุง" />
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary px-2 py-1" style="font-size: 11px;" title="แจ้งชำรุด/ซ่อมบำรุง">
+                                            <i class="bi bi-tools"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-5 text-center text-muted">
+            <i class="bi bi-inbox fs-1 mb-2"></i>
+            <div>ไม่พบข้อมูลห้องพักในระบบ</div>
+        </div>
+    }
+
+</div>

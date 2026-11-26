@@ -1,0 +1,315 @@
+@model Suphitchaya_0301_L3.Viewmodels.UserProfileViewModel
+@{
+    Layout = "_BookingLayout";
+    ViewData["Title"] = "ข้อมูลส่วนตัว";
+}
+
+<style>
+    .dashboard-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .user-nav .list-group-item {
+        border: none;
+        border-radius: 8px !important;
+        margin-bottom: 4px;
+        color: #475569;
+        font-weight: 500;
+        padding: 10px 14px;
+        transition: all 0.2s ease;
+    }
+
+    .user-nav .list-group-item:hover,
+    .user-nav .list-group-item.active {
+        background-color: #0d6efd;
+        color: #ffffff;
+    }
+
+    .user-nav .list-group-item.active i {
+        color: #ffffff;
+    }
+
+    .stat-badge-box {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+        transition: transform 0.2s;
+    }
+
+    .stat-badge-box:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-save-profile {
+        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+        color: white;
+        font-weight: 600;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-save-profile:hover {
+        background: linear-gradient(135deg, #0b5ed7 0%, #084298 100%);
+        color: white;
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+    }
+</style>
+
+<div class="row g-4 my-2">
+
+    <!-- ================= SECTION ด้านซ้าย: ข้อมูลผู้ใช้งาน / เมนู ================= -->
+    <div class="col-12 col-lg-3">
+        <!-- User Brief Profile Card -->
+        <div class="card dashboard-card p-3 mb-3 text-center text-lg-start">
+            <div class="d-flex flex-column flex-lg-row align-items-center gap-3">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-4" 
+                     style="width: 52px; height: 52px; flex-shrink: 0;">
+                    @(string.IsNullOrEmpty(Model.FullName) ? "U" : Model.FullName.Substring(0, 1).ToUpper())
+                </div>
+                <div class="text-truncate">
+                    <h6 class="fw-bold mb-0 text-dark">@Model.FullName</h6>
+                    <small class="text-muted">@Model.Email</small>
+                </div>
+            </div>
+            <hr class="my-3 text-muted opacity-25">
+            <div class="d-flex justify-content-between align-items-center small text-muted px-1">
+                <span><i class="bi bi-star-fill text-warning me-1"></i> สมาชิก @(Model.MembershipTier ?? "Silver")</span>
+                <span class="badge bg-primary-subtle text-primary fw-semibold">@Model.RewardPoints.ToString("N0") คะแนน</span>
+            </div>
+        </div>
+
+        <!-- Navigation Sub-menu -->
+        <div class="card dashboard-card p-2">
+            <div class="list-group user-nav">
+                <a asp-controller="Booking" asp-action="MyBookings" class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                    <i class="bi bi-journal-check fs-5"></i> ประวัติการจองของฉัน
+                </a>
+                <a asp-controller="Account" asp-action="Profile" class="list-group-item list-group-item-action active d-flex align-items-center gap-2">
+                    <i class="bi bi-person-gear fs-5"></i> ข้อมูลส่วนตัว
+                </a>
+                <form asp-controller="Account" asp-action="Logout" method="post" class="mt-2">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="list-group-item list-group-item-action d-flex align-items-center text-danger gap-2 w-100 bg-transparent border-0 text-start py-2 px-3">
+                        <i class="bi bi-box-arrow-right fs-5"></i> ออกจากระบบ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SECTION ด้านขวา: จัดการข้อมูลส่วนตัว ================= -->
+    <div class="col-12 col-lg-9">
+
+        <!-- Title Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+                <h4 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-person-gear text-primary"></i> ข้อมูลส่วนตัว
+                </h4>
+                <p class="text-muted small mb-0">จัดการข้อมูลโปรไฟล์ บัญชีสมาชิก และการตั้งค่าความปลอดภัยของคุณ</p>
+            </div>
+            <a asp-controller="Home" asp-action="Rooms" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                <i class="bi bi-search me-1"></i> ค้นหาห้องพัก
+            </a>
+        </div>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show rounded-3 small py-2.5 px-3 mb-4 d-flex align-items-center" role="alert">
+                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                <div>@TempData["SuccessMessage"]</div>
+                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Overview Badges -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-badge-box">
+                    <div class="text-muted small mb-1">ระดับสมาชิก</div>
+                    <div class="fw-bold fs-6 text-dark d-flex align-items-center gap-1">
+                        <i class="bi bi-award-fill text-warning"></i>
+                        <span>@(Model.MembershipTier ?? "Silver")</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-badge-box">
+                    <div class="text-muted small mb-1">คะแนนสะสม</div>
+                    <div class="fw-bold fs-6 text-primary d-flex align-items-center gap-1">
+                        <i class="bi bi-coin text-warning"></i>
+                        <span>@Model.RewardPoints.ToString("N0") คะแนน</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-badge-box">
+                    <div class="text-muted small mb-1">ประวัติการจอง</div>
+                    <div class="fw-bold fs-6 text-success d-flex align-items-center gap-1">
+                        <i class="bi bi-calendar2-check"></i>
+                        <span>@Model.TotalBookings รายการ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-badge-box">
+                    <div class="text-muted small mb-1">สมาชิกตั้งแต่</div>
+                    <div class="fw-bold fs-6 text-secondary d-flex align-items-center gap-1">
+                        <i class="bi bi-clock-history"></i>
+                        <span>@Model.CreatedAt.ToLocalTime().ToString("MMM yyyy")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Card -->
+        <div class="card dashboard-card p-4 mb-4">
+            <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom">
+                <i class="bi bi-pencil-square text-primary me-2"></i>แก้ไขข้อมูลส่วนตัว
+            </h5>
+
+            <form asp-controller="Account" asp-action="Profile" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="Email" />
+                <input type="hidden" asp-for="Username" />
+
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 px-3 rounded-3 mb-3"></div>
+
+                <div class="row g-3 mb-3">
+                    <!-- Email (Readonly) -->
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold text-secondary">
+                            อีเมล (ใช้เป็นบัญชีเข้าสู่ระบบ)
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0 text-muted">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input type="text" class="form-control bg-light border-start-0" value="@Model.Email" readonly disabled />
+                            <span class="input-group-text bg-light text-success border-start-0" title="อีเมลยืนยันแล้ว">
+                                <i class="bi bi-patch-check-fill"></i>
+                            </span>
+                        </div>
+                        <small class="text-muted" style="font-size: 11px;">ไม่สามารถเปลี่ยนอีเมลที่เป็นบัญชีหลักได้</small>
+                    </div>
+
+                    <!-- Username (Readonly) -->
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold text-secondary">
+                            ชื่อผู้ใช้ในระบบ (Username)
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0 text-muted">
+                                <i class="bi bi-person-badge"></i>
+                            </span>
+                            <input type="text" class="form-control bg-light border-start-0" value="@Model.Username" readonly disabled />
+                        </div>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="col-md-6">
+                        <label asp-for="FullName" class="form-label small fw-semibold text-secondary">
+                            ชื่อ - นามสกุล <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 text-muted">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input asp-for="FullName" class="form-control border-start-0" placeholder="เช่น คุณสุพิชฌาย์ สุขใจ" required />
+                        </div>
+                        <span asp-validation-for="FullName" class="text-danger small mt-1 d-block"></span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label small fw-semibold text-secondary">
+                            เบอร์โทรศัพท์ติดต่อ
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 text-muted">
+                                <i class="bi bi-telephone"></i>
+                            </span>
+                            <input asp-for="Phone" class="form-control border-start-0" placeholder="เช่น 081-234-5678" />
+                        </div>
+                        <span asp-validation-for="Phone" class="text-danger small mt-1 d-block"></span>
+                    </div>
+                </div>
+
+                <!-- Password Change Section (Collapsible) -->
+                <div class="mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold text-dark mb-0">
+                            <i class="bi bi-shield-lock text-primary me-2"></i>เปลี่ยนรหัสผ่าน (เว้นว่างไว้หากไม่ต้องการเปลี่ยน)
+                        </h6>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="NewPassword" class="form-label small fw-semibold text-secondary">รหัสผ่านใหม่</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 text-muted">
+                                    <i class="bi bi-key"></i>
+                                </span>
+                                <input asp-for="NewPassword" type="password" id="newPasswordInput" class="form-control border-start-0 border-end-0" placeholder="อย่างน้อย 6 ตัวอักษร" />
+                                <button class="btn btn-outline-secondary border-start-0 bg-white" type="button" onclick="togglePass('newPasswordInput', this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="NewPassword" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmNewPassword" class="form-label small fw-semibold text-secondary">ยืนยันรหัสผ่านใหม่</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 text-muted">
+                                    <i class="bi bi-key-fill"></i>
+                                </span>
+                                <input asp-for="ConfirmNewPassword" type="password" id="confirmPasswordInput" class="form-control border-start-0 border-end-0" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" />
+                                <button class="btn btn-outline-secondary border-start-0 bg-white" type="button" onclick="togglePass('confirmPasswordInput', this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ConfirmNewPassword" class="text-danger small mt-1 d-block"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+                    <a asp-controller="Booking" asp-action="MyBookings" class="btn btn-light border px-4">
+                        ยกเลิก
+                    </a>
+                    <button type="submit" class="btn btn-save-profile d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-check2-circle fs-5"></i>
+                        <span>บันทึกการเปลี่ยนแปลง</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePass(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+}

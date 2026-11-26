@@ -1,0 +1,219 @@
+@model Suphitchaya_0301_L3.Viewmodels.ExecutiveViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Executive Dashboard - สรุปภาพรวมผู้บริหาร";
+}
+
+<style>
+    .kpi-card {
+        border-radius: 16px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: none;
+    }
+    .kpi-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08) !important;
+    }
+    .gold-gradient-bg {
+        background: linear-gradient(135deg, #0b1528 0%, #152b52 50%, #1e3f7a 100%);
+        color: white;
+    }
+    .gold-badge {
+        background: rgba(214, 180, 106, 0.2);
+        color: #f4d898;
+        border: 1px solid rgba(214, 180, 106, 0.4);
+    }
+</style>
+
+<div class="container-fluid px-0">
+
+    <!-- Executive Header Banner -->
+    <div class="card kpi-card gold-gradient-bg p-4 p-md-5 mb-4 shadow-sm position-relative overflow-hidden">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-8">
+                <span class="badge gold-badge px-3 py-1.5 rounded-pill fw-bold text-uppercase mb-2">
+                    <i class="fa-solid fa-crown bi-crown-fill me-1"></i> EXECUTIVE BOARDROOM
+                </span>
+                <h3 class="fw-bold text-white mb-2" style="letter-spacing: -0.5px;">
+                    ภาพรวมผลประกอบการระดับผู้บริหาร & เจ้าของกิจการ
+                </h3>
+                <p class="text-white-50 mb-0 small" style="max-width: 650px; line-height: 1.6;">
+                    สรุปตัวชี้วัดประสิทธิภาพทางธุรกิจ (KPIs) รายได้รวม อัตราการเข้าพัก และสถิติการดำเนินงานของ GRAND HORIZON HOTEL & RESORT
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-inline-flex flex-column align-items-lg-end bg-white bg-opacity-10 p-3 rounded-4 border border-white border-opacity-10">
+                    <div class="text-white-50 small">รายได้รวมสุทธิทั้งสิ้น</div>
+                    <div class="display-6 fw-bold" style="color: #f4d898;">฿@Model.TotalRevenue.ToString("N0")</div>
+                    <div class="text-white-50 small mt-1">อัปเดตแบบ Real-time จากฐานข้อมูล</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive KPI Row -->
+    <div class="row g-4 mb-4">
+        <!-- 1. Occupancy Rate -->
+        <div class="col-md-3">
+            <div class="card kpi-card shadow-sm p-4 bg-white h-100 border-start border-4 border-primary">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">อัตราการเข้าพัก (Occupancy)</span>
+                    <div class="rounded-3 p-2.5 bg-primary-subtle text-primary">
+                        <i class="bi bi-graph-up-arrow fs-5"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold text-dark mb-1">@Model.OccupancyRate.ToString("F1")%</h3>
+                <div class="small text-muted">
+                    มีผู้เข้าพัก <strong>@Model.OccupiedRooms</strong> จากทั้งหมด @Model.TotalRooms ห้อง
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. ADR -->
+        <div class="col-md-3">
+            <div class="card kpi-card shadow-sm p-4 bg-white h-100 border-start border-4 border-success">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">รายได้เฉลี่ยต่อการจอง (ADR)</span>
+                    <div class="rounded-3 p-2.5 bg-success-subtle text-success">
+                        <i class="bi bi-cash-stack fs-5"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold text-success mb-1">฿@Model.AverageDailyRate.ToString("N0")</h3>
+                <div class="small text-muted">
+                    จากยอดจองสะสมทั้งหมด <strong>@Model.TotalBookings</strong> รายการ
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Available Rooms -->
+        <div class="col-md-3">
+            <div class="card kpi-card shadow-sm p-4 bg-white h-100 border-start border-4 border-info">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">ห้องว่างพร้อมจำหน่าย</span>
+                    <div class="rounded-3 p-2.5 bg-info-subtle text-info">
+                        <i class="bi bi-door-open fs-5"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold text-dark mb-1">@Model.AvailableRooms ห้อง</h3>
+                <div class="small text-muted">
+                    ความพร้อมในการรับจองรอบต่อไป
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Monthly Reports Status -->
+        <div class="col-md-3">
+            <div class="card kpi-card shadow-sm p-4 bg-white h-100 border-start border-4 border-warning">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="text-muted small fw-semibold">รอบรายงานการเงิน</span>
+                    <div class="rounded-3 p-2.5 bg-warning-subtle text-warning">
+                        <i class="bi bi-calendar-check fs-5"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold text-dark mb-1">@(Model.MonthlyReports?.Count ?? 0) รอบ</h3>
+                <div class="small text-muted">
+                    รายงานบัญชีย้อนหลังที่ได้รับการบันทึก
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Revenue by Room Type & Recent Bookings -->
+    <div class="row g-4 mb-4">
+        <!-- Room Types Performance Table -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-pie-chart text-primary me-2"></i>ผลประกอบการแยกตามประเภทห้องพัก
+                    </h5>
+                    <a asp-controller="Manager" asp-action="Room" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                        จัดการประเภทห้อง
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light text-secondary small text-uppercase">
+                            <tr>
+                                <th class="py-3">ประเภทห้อง</th>
+                                <th class="py-3 text-center">จำนวนห้อง</th>
+                                <th class="py-3 text-end">ราคาพื้นฐาน</th>
+                                <th class="py-3 text-center">ยอดจอง</th>
+                                <th class="py-3 text-end">รายได้รวม</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RoomTypeSummaries.Any())
+                            {
+                                foreach (var rt in Model.RoomTypeSummaries)
+                                {
+                                    <tr>
+                                        <td class="fw-bold text-dark">@rt.RoomTypeName</td>
+                                        <td class="text-center">@rt.TotalRooms ห้อง</td>
+                                        <td class="text-end">฿@rt.PricePerNight.ToString("N0")</td>
+                                        <td class="text-center">
+                                            <span class="badge bg-primary-subtle text-primary px-2.5 py-1 rounded-pill">
+                                                @rt.TotalBookings รายการ
+                                            </span>
+                                        </td>
+                                        <td class="text-end fw-bold text-success">฿@rt.TotalRevenue.ToString("N0")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">ไม่พบข้อมูลประเภทห้องพัก</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Executive Quick Actions & Key Insights -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 h-100">
+                <h5 class="fw-bold text-dark mb-3">
+                    <i class="bi bi-lightning-charge text-warning me-2"></i>เมนูลัดสำหรับผู้บริหาร
+                </h5>
+
+                <div class="d-flex flex-column gap-2 mb-4">
+                    <a asp-controller="Admin" asp-action="Reports" class="btn btn-outline-primary p-3 rounded-3 text-start d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark"><i class="bi bi-file-earmark-bar-graph me-2 text-primary"></i>รายงานสถิติ & สรุปยอดบัญชี</div>
+                            <small class="text-muted">ตรวจสอบรายได้ย้อนหลังและอัตราเข้าพักรายเดือน</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+
+                    <a asp-controller="Admin" asp-action="PaymentList" class="btn btn-outline-success p-3 rounded-3 text-start d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark"><i class="bi bi-credit-card me-2 text-success"></i>ตรวจสอบการชำระเงิน (Audit Payments)</div>
+                            <small class="text-muted">ดูรายการธุรกรรมและหลักฐานการชำระเงินทั้งหมด</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+
+                    <a asp-controller="Admin" asp-action="BookingList" class="btn btn-outline-secondary p-3 rounded-3 text-start d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="fw-bold text-dark"><i class="bi bi-calendar2-check me-2 text-secondary"></i>ตรวจสอบรายการจองทั้งหมด</div>
+                            <small class="text-muted">ดูประวัติการจองและข้อมูลผู้เข้าพักแบบละเอียด</small>
+                        </div>
+                        <i class="bi bi-chevron-right text-muted"></i>
+                    </a>
+                </div>
+
+                <div class="p-3 bg-light rounded-3 small">
+                    <div class="fw-bold text-dark mb-1"><i class="bi bi-shield-check text-success me-1"></i> Executive Access:</div>
+                    <p class="text-muted mb-0">
+                        ในฐานะเจ้าของกิจการ (Executive) คุณมีสิทธิ์เข้าถึงรายงานตัวเลขทางการเงิน การตรวจทานธุรกรรม และข้อมูลภาพรวมของโรงแรมทุกแผนก
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,425 @@
+
+@model Suphitchaya_0301_L3.Viewmodels.RoomDetailsViewModel
+
+@{
+    Layout = "_HomeLayout";
+    ViewData["Title"] = "รายละเอียดห้องพัก";
+}
+
+<style>
+    .detail-page {
+        background: #f5f7fb;
+        min-height: 700px;
+    }
+
+    .detail-card {
+        background: white;
+        border: 1px solid #e5e9f0;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .detail-image {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+    }
+
+    .detail-info {
+        padding: 28px;
+    }
+
+    .detail-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #17233b;
+    }
+
+    .detail-price {
+        font-size: 30px;
+        font-weight: 800;
+        color: #1769ff;
+    }
+
+    .info-box {
+        background: #f5f7fb;
+        padding: 18px;
+        border-radius: 10px;
+        height: 100%;
+    }
+
+    .info-box small {
+        color: #8791a2;
+    }
+
+    .info-box strong {
+        display: block;
+        margin-top: 8px;
+        color: #17233b;
+    }
+
+    .booking-box {
+        background: white;
+        border: 1px solid #e5e9f0;
+        padding: 25px;
+        border-radius: 14px;
+        position: sticky;
+        top: 100px;
+    }
+
+    .facility-item {
+        color: #526174;
+        margin-bottom: 15px;
+    }
+
+    .facility-item i {
+        color: #1769ff;
+        margin-right: 8px;
+    }
+</style>
+
+
+<div class="detail-page py-5">
+
+    <div class="container">
+
+        <!-- BACK -->
+
+        <div class="mb-4">
+
+            <a asp-controller="Home"
+               asp-action="Rooms"
+               class="text-decoration-none text-primary">
+
+                <i class="bi bi-arrow-left"></i>
+                กลับไปยังรายการห้องพัก
+
+            </a>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- LEFT: ROOM DETAILS -->
+
+            <div class="col-lg-8">
+
+                <div class="detail-card">
+
+                    <img src="@ViewBag.RoomImage"
+                         alt="@Model.RoomName"
+                         class="detail-image" />
+
+                    <div class="detail-info">
+
+                        <span class="badge bg-success mb-3">
+                            <i class="bi bi-check-circle-fill"></i>
+                            @Model.Status
+                        </span>
+
+                        <h2 class="detail-title">
+                            @Model.RoomName
+                        </h2>
+
+                        <p class="text-muted small">
+                            GRAND HORIZON HOTEL & RESORT
+                        </p>
+
+                        <hr />
+
+                        <h5 class="fw-bold mb-3">
+                            รายละเอียดห้องพัก
+                        </h5>
+
+                        <p class="text-muted">
+                            @Model.Description
+                        </p>
+
+
+                        <!-- ROOM INFORMATION -->
+
+                        <div class="row g-3 mt-3">
+
+                            <div class="col-md-6">
+
+                                <div class="info-box">
+
+                                    <small>
+                                        <i class="bi bi-aspect-ratio text-primary"></i>
+                                        ขนาดห้องพัก
+                                    </small>
+
+                                    <strong>
+                                        @Model.Size
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="info-box">
+
+                                    <small>
+                                        <i class="bi bi-people text-primary"></i>
+                                        จำนวนผู้เข้าพักสูงสุด
+                                    </small>
+
+                                    <strong>
+                                        @Model.Guests คน
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="info-box">
+
+                                    <small>
+                                        <i class="bi bi-moon-stars text-primary"></i>
+                                        ประเภทเตียง
+                                    </small>
+
+                                    <strong>
+                                        @Model.Bed
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="info-box">
+
+                                    <small>
+                                        <i class="bi bi-water text-primary"></i>
+                                        วิวห้องพัก
+                                    </small>
+
+                                    <strong>
+                                        @Model.View
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FACILITIES -->
+
+                        <div class="mt-5">
+
+                            <h5 class="fw-bold mb-4">
+                                สิ่งอำนวยความสะดวก
+                            </h5>
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+
+                                    <div class="facility-item">
+                                        <i class="bi bi-wifi"></i>
+                                        Wi-Fi ฟรี
+                                    </div>
+
+                                    <div class="facility-item">
+                                        <i class="bi bi-snow"></i>
+                                        เครื่องปรับอากาศ
+                                    </div>
+
+                                    <div class="facility-item">
+                                        <i class="bi bi-tv"></i>
+                                        Smart TV
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <div class="facility-item">
+                                        <i class="bi bi-droplet"></i>
+                                        ห้องน้ำส่วนตัว
+                                    </div>
+
+                                    <div class="facility-item">
+                                        <i class="bi bi-cup-hot"></i>
+                                        อุปกรณ์ชงชาและกาแฟ
+                                    </div>
+
+                                    <div class="facility-item">
+                                        <i class="bi bi-shield-check"></i>
+                                        ระบบรักษาความปลอดภัย
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: PRICE AND BOOKING -->
+
+            <div class="col-lg-4">
+
+                <div class="booking-box shadow-sm">
+
+                    <h5 class="fw-bold text-dark mb-1">
+                        ราคาห้องพัก
+                    </h5>
+
+                    <p class="text-muted small mb-2">
+                        ราคาสำหรับการเข้าพัก 1 คืน
+                    </p>
+
+                    <div class="detail-price">
+                        ฿@Model.Price.ToString("N0")
+                    </div>
+
+                    <small class="text-muted d-block mb-2">
+                        บาท / คืน
+                    </small>
+
+                    <div class="badge bg-success-subtle text-success border border-success-subtle rounded-pill py-2 px-3 w-100 text-center mb-3">
+                        <i class="bi bi-shield-check me-1"></i> ราคาห้องพักเท่ากันทุกวัน ไม่มีบวกเพิ่ม
+                    </div>
+
+                    <hr />
+
+                    <!-- DATE SELECTION -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary mb-1">
+                            <i class="bi bi-calendar-check text-primary me-1"></i> วันที่เช็กอิน
+                        </label>
+                        <input type="date" id="rdCheckIn" class="form-control rounded-3"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               value="@(ViewBag.CheckIn ?? DateTime.Today.ToString("yyyy-MM-dd"))"
+                               onchange="onDetailDateChange()" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary mb-1">
+                            <i class="bi bi-calendar-x text-primary me-1"></i> วันที่เช็กเอาต์
+                        </label>
+                        <input type="date" id="rdCheckOut" class="form-control rounded-3"
+                               min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                               value="@(ViewBag.CheckOut ?? DateTime.Today.AddDays(1).ToString("yyyy-MM-dd"))"
+                               onchange="onDetailDateChange()" />
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-secondary">ระยะเวลาเข้าพัก:</span>
+                            <strong class="text-dark" id="rdDisplayNights">1 คืน</strong>
+                        </div>
+                        <div class="d-flex justify-content-between small">
+                            <span class="text-secondary">คำนวณราคา (เท่ากันทุกวัน):</span>
+                            <strong class="text-primary" id="rdDisplayTotal">฿@Model.Price.ToString("N0")</strong>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">จำนวนผู้เข้าพักสูงสุด</span>
+                        <strong>@Model.Guests คน</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small">ขนาดห้อง</span>
+                        <strong>@Model.Size</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted small">สถานะห้องพัก</span>
+                        <span class="text-success small fw-bold">@Model.Status</span>
+                    </div>
+
+                    <hr />
+
+                    @if (Model.Status == "พร้อมให้บริการ")
+                    {
+                        <a id="btnBookNow"
+                           asp-controller="Booking"
+                           asp-action="Create"
+                           asp-route-roomName="@Model.RoomName"
+                           class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm">
+                            <i class="bi bi-calendar-check me-2"></i>
+                            จองห้องพักตอนนี้
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary w-100 py-3 rounded-3" disabled>
+                            ห้องพักยังไม่พร้อมให้บริการ
+                        </button>
+                    }
+
+                    <p class="text-center text-muted small mt-3 mb-0">
+                        <i class="bi bi-shield-check text-success"></i>
+                        GRAND HORIZON HOTEL & RESORT
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const basePrice = @Model.Price;
+    const roomName = "@Html.Raw(Model.RoomName)";
+
+    function onDetailDateChange() {
+        const inInput = document.getElementById("rdCheckIn");
+        const outInput = document.getElementById("rdCheckOut");
+        if (!inInput || !outInput || !inInput.value) return;
+
+        const checkIn = new Date(inInput.value);
+        const nextDay = new Date(checkIn);
+        nextDay.setDate(nextDay.getDate() + 1);
+        const nextDayStr = nextDay.toISOString().split("T")[0];
+        outInput.min = nextDayStr;
+
+        if (!outInput.value || new Date(outInput.value) <= checkIn) {
+            outInput.value = nextDayStr;
+        }
+
+        const checkOut = new Date(outInput.value);
+        let nights = Math.round((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+        if (isNaN(nights) || nights < 1) nights = 1;
+
+        // ราคาเท่ากันทุกวัน (BasePrice x จำนวนคืน)
+        const total = basePrice * nights;
+
+        document.getElementById("rdDisplayNights").innerText = nights + " คืน";
+        document.getElementById("rdDisplayTotal").innerText = "฿" + total.toLocaleString() + " (฿" + basePrice.toLocaleString() + " x " + nights + " คืน)";
+
+        const bookBtn = document.getElementById("btnBookNow");
+        if (bookBtn) {
+            bookBtn.href = `/Booking/Create?roomName=${encodeURIComponent(roomName)}&checkIn=${inInput.value}&checkOut=${outInput.value}`;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        onDetailDateChange();
+    });
+</script>

@@ -1,175 +1,265 @@
+
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Grand Horizon Hotel & Resort</title>
+    <title>@ViewData["Title"] - GRAND HORIZON</title>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
-        :root {
-            --primary-color: #0d6efd;
-            --primary-dark: #0a58ca;
-            --dark-navy: #0f172a;
-            --slate-gray: #475569;
-            --light-bg: #f1f5f9;
-        }
-
         body {
             font-family: 'Plus Jakarta Sans', 'Sarabun', sans-serif;
+            background: #f5f7fb;
             color: #334155;
-            background-color: var(--light-bg);
-        }
-
-        /* Sidebar Styling */
-        .booking-sidebar {
-            width: 280px;
-            background-color: var(--dark-navy);
             min-height: 100vh;
-            color: #94a3b8;
         }
 
-        .sidebar-brand {
+        /* Modern Navbar (ซิงค์ขนาดให้เท่ากับ _HomeLayout) */
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
             font-weight: 800;
-            color: #ffffff;
-            font-size: 1.2rem;
-            padding: 1.5rem 1.25rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            letter-spacing: -0.5px;
+            color: #0f172a !important;
+            font-size: 1.35rem;
         }
 
-        .sidebar-menu .nav-link {
-            color: #94a3b8;
+        .navbar-brand i {
+            color: #0d6efd;
+        }
+
+        .nav-link {
             font-weight: 500;
-            padding: 0.8rem 1.25rem;
-            border-radius: 8px;
-            margin: 0.2rem 0.75rem;
+            color: #475569 !important;
+            padding: 0.5rem 1rem !important;
             transition: all 0.2s ease;
         }
 
-        .sidebar-menu .nav-link:hover,
-        .sidebar-menu .nav-link.active {
-            color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.08);
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0d6efd !important;
         }
 
-        .sidebar-menu .nav-link.active {
-            background-color: var(--primary-color);
-        }
-
-        /* Content Area */
-        .booking-content {
-            flex-grow: 1;
-            padding: 2rem;
-        }
-
-        .card-custom {
-            border: none;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            background: #ffffff;
-        }
-
-        .badge-status-confirmed {
-            background-color: #dcfce7;
-            color: #15803d;
-        }
-
-        .badge-status-pending {
-            background-color: #fef9c3;
-            color: #a16207;
-        }
-
+        /* Custom Buttons */
         .btn-brand {
-            background-color: var(--primary-color);
+            background-color: #0d6efd;
             color: #ffffff;
             font-weight: 600;
             border-radius: 8px;
+            padding: 0.5rem 1.25rem;
+            transition: all 0.2s ease;
         }
 
         .btn-brand:hover {
-            background-color: var(--primary-dark);
+            background-color: #0a58ca;
             color: #ffffff;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+        }
+
+        /* PAGE CONTENT */
+        .page-content {
+            min-height: 570px;
+            padding: 40px 0;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: #0f1b36;
+            color: #cbd5e1;
+            padding: 45px 0 15px;
+            margin-top: 30px;
+        }
+
+        .footer-title {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-link {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .footer-link:hover {
+            color: #60a5fa;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 18px;
+            margin-top: 25px;
+            font-size: 12px;
         }
     </style>
 </head>
 
-<body class="d-flex">
+<body>
 
-    <!-- ================= SIDEBAR NAVIGATION ================= -->
-    <aside class="booking-sidebar d-none d-lg-flex flex-column flex-shrink-0">
-        <a asp-controller="Home" asp-action="Index" class="sidebar-brand d-flex align-items-center gap-2 text-decoration-none">
-            <i class="bi bi-buildings-fill text-primary"></i>
-            <span>GRAND HORIZON</span>
-        </a>
+    <!-- ================= HEADER ================= -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
 
-        <!-- User Profile Minimal Card -->
-        <div class="px-3 py-3 border-bottom border-secondary border-opacity-25">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px;">
-                    S
+                <!-- LOGO -->
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-buildings-fill fs-3"></i>
+                    <span>GRAND HORIZON</span>
+                </a>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#hotelNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- NAVBAR MENU -->
+                <div class="collapse navbar-collapse" id="hotelNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" asp-controller="Home" asp-action="Index">หน้าแรก</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Rooms" ? "active" : "")" asp-controller="Home" asp-action="Rooms">ห้องพัก & ซูท</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Promotions" ? "active" : "")" asp-controller="Home" asp-action="Promotions">โปรโมชั่น</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Booking" && ViewContext.RouteData.Values["action"]?.ToString() == "MyBookings" ? "active" : "")" asp-controller="Booking" asp-action="MyBookings">การจองของฉัน</a>
+                        </li>
+
+                        <!-- Utility Divider -->
+                        <div class="vr d-none d-lg-block mx-2 text-black-50" style="height: 20px;"></div>
+
+                        <li class="nav-item me-lg-2">
+                            <a class="nav-link d-flex align-items-center gap-1" href="#">
+                                <i class="bi bi-globe"></i> TH/THB
+                            </a>
+                        </li>
+
+                        @if (Context.Session.GetString("IsLoggedIn") == "true")
+                        {
+                            <li class="nav-item ms-lg-2 dropdown">
+                                <a class="btn btn-outline-primary btn-sm dropdown-toggle fw-semibold rounded-pill px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle me-1"></i>
+                                    @(Context.Session.GetString("UserName") ?? Context.Session.GetString("UserEmail") ?? "บัญชีของฉัน")
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                                    @if (Context.Session.GetString("UserRole") == "Admin")
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index"><i class="bi bi-shield-lock me-2 text-primary"></i>ระบบจัดการหลังบ้าน (Admin)</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                    }
+                                    else if (Context.Session.GetString("UserRole") == "Finance" || Context.Session.GetString("UserRole") == "Financials")
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="PaymentList"><i class="bi bi-credit-card-2-front me-2 text-success"></i>ระบบการเงิน (Finance)</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                    }
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile"><i class="bi bi-person-gear me-2"></i>ข้อมูลส่วนตัว</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Booking" asp-action="MyBookings"><i class="bi bi-journal-check me-2"></i>การจองของฉัน</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i>ออกจากระบบ</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item mt-2 mt-lg-0">
+                                <a class="btn btn-brand w-100 d-flex align-items-center justify-content-center gap-2"
+                                   asp-controller="Account" asp-action="Login">
+                                    <i class="bi bi-person-circle"></i> เข้าสู่ระบบ
+                                </a>
+                            </li>
+                        }
+                    </ul>
                 </div>
-                <div>
-                    <div class="text-white fw-semibold small">Suphitchaya C.</div>
-                    <div class="text-muted text-xs" style="font-size: 0.75rem;">Member ID: #GH-8821</div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- PAGE BODY -->
+    <main class="page-content">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+                    <h5 class="footer-title">
+                        <i class="bi bi-buildings-fill text-primary"></i>
+                        GRAND HORIZON
+                    </h5>
+                    <p class="small">
+                        สัมผัสประสบการณ์การพักผ่อนระดับพรีเมียม
+                        จองห้องพักง่าย มั่นใจด้วยราคาที่ดีที่สุด
+                        พร้อมบริการตลอด 24 ชั่วโมง
+                    </p>
                 </div>
+
+                <div class="col-lg-2">
+                    <h6 class="footer-title">เมนูหลัก</h6>
+                    <a class="footer-link" asp-controller="Home" asp-action="Index">หน้าแรก</a>
+                    <a class="footer-link" asp-controller="Home" asp-action="Rooms">ค้นหาห้องพัก</a>
+                    <a class="footer-link" asp-controller="Home" asp-action="Promotions">โปรโมชั่น</a>
+                    <a class="footer-link" asp-controller="Booking" asp-action="MyBookings">การจองของฉัน</a>
+                </div>
+
+                <div class="col-lg-2">
+                    <h6 class="footer-title">ช่วยเหลือ</h6>
+                    <a class="footer-link" href="#">ศูนย์ช่วยเหลือ</a>
+                    <a class="footer-link" asp-controller="Home" asp-action="Privacy">นโยบายความเป็นส่วนตัว</a>
+                    <a class="footer-link" href="#">ข้อกำหนดและเงื่อนไข</a>
+                    <a class="footer-link" href="#">นโยบายการยกเลิก</a>
+                </div>
+
+                <div class="col-lg-4">
+                    <h6 class="footer-title">ติดต่อเรา</h6>
+                    <p class="small">
+                        <i class="bi bi-geo-alt-fill text-primary me-2"></i>
+                        123 ถนนสุขุมวิท กรุงเทพฯ 10110
+                    </p>
+                    <p class="small">
+                        <i class="bi bi-telephone-fill text-primary me-2"></i>
+                        02-123-4567
+                    </p>
+                    <p class="small">
+                        <i class="bi bi-envelope-fill text-primary me-2"></i>
+                        reservation@grandhorizon.com
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom d-flex justify-content-between flex-wrap">
+                <span>© 2026 GRAND HORIZON HOTEL & RESORT. All Rights Reserved.</span>
+                <span>Designed for your exceptional stay.</span>
             </div>
         </div>
+    </footer>
 
-        <!-- Navigation Links -->
-        <ul class="nav nav-pills flex-column sidebar-menu mt-3 mb-auto">
-            <li class="nav-item">
-                <a href="#" class="nav-link active d-flex align-items-center gap-2">
-                    <i class="bi bi-journal-check"></i> ประวัติการจองของฉัน
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="#" class="nav-link d-flex align-items-center gap-2">
-                    <i class="bi bi-person-gear"></i> ข้อมูลส่วนตัว
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="#" class="nav-link d-flex align-items-center gap-2">
-                    <i class="bi bi-star"></i> คะแนนสะสม (1,250 PTS)
-                </a>
-            </li>
-        </ul>
-
-        <!-- Bottom Actions -->
-        <div class="p-3 border-top border-secondary border-opacity-25">
-            <a asp-controller="Home" asp-action="Index" class="nav-link text-muted d-flex align-items-center gap-2 small">
-                <i class="bi bi-arrow-left"></i> กลับสู่หน้าหลัก
-            </a>
-        </div>
-    </aside>
-
-    <!-- ================= MAIN CONTENT AREA ================= -->
-    <div class="booking-content">
-        <!-- Mobile Topbar Header -->
-        <div class="d-lg-none d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
-            <a asp-controller="Home" asp-action="Index" class="fw-bold text-dark text-decoration-none d-flex align-items-center gap-2">
-                <i class="bi bi-buildings-fill text-primary"></i> GRAND HORIZON
-            </a>
-            <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-outline-secondary">หน้าแรก</a>
-        </div>
-
-        <main role="main">
-            @RenderBody()
-        </main>
-    </div>
-
-    <!-- Scripts -->
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
-</body>
 
+</body>
 </html>

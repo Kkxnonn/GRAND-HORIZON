@@ -1,0 +1,36 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Administrator - User Management";
+}
+
+<div class="container-fluid px-4 py-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">ผู้ใช้งานและสิทธิ์ทั้งหมด</h2>
+        <button class="btn btn-primary btn-sm">+ สร้างผู้ใช้</button>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ชื่อ - นามสกุล</th>
+                        <th>อีเมล</th>
+                        <th>บทบาท (Role)</th>
+                        <th>สถานะ</th>
+                        <th>การจัดการ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="ps-4">สมชาย ใจดี</td>
+                        <td>somchai@hotel.com</td>
+                        <td><span class="badge bg-info text-dark">Manager</span></td>
+                        <td><span class="text-success">● ใช้งาน</span></td>
+                        <td><button class="btn btn-sm btn-outline-primary">แก้ไข</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

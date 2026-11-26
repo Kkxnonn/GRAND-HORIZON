@@ -1,128 +1,246 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Admin Portal | Grand Horizon</title>
 
-    <!-- Google Fonts -->
+    <title>@ViewData["Title"] - GRAND HORIZON ADMIN</title>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5 CSS & Icons -->
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 (for crown & luxury icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         :root {
-            --admin-sidebar-width: 260px;
-            --admin-primary: #0f172a; /* Dark Navy */
-            --admin-accent: #0d6efd;  /* Primary Blue */
-            --admin-bg: #f8fafc;
+            --sidebar-width: 270px;
+            --sidebar-bg: #ffffff;
+            --sidebar-text: #111827;  /* ตัวอักษรสีดำเข้ม */
+            --sidebar-hover: #f3f4f6;
+            --primary-blue: #2563eb;
+            --background: #f8fafc;
+            --gold: #d6b46a;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
+            margin: 0;
             font-family: 'Plus Jakarta Sans', 'Sarabun', sans-serif;
-            background-color: var(--admin-bg);
-            color: #334155;
-            overflow-x: hidden;
+            background: var(--background);
+            color: var(--sidebar-text);
         }
 
-        /* Sidebar Styling */
-        .admin-sidebar {
-            width: var(--admin-sidebar-width);
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            background-color: var(--admin-primary);
-            color: #94a3b8;
-            z-index: 1030;
-            transition: all 0.3s ease;
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width) !important;
+            min-width: var(--sidebar-width) !important;
+            background: var(--sidebar-bg) !important;
+            border-right: 1px solid #e5e7eb;
+            color: var(--sidebar-text);
         }
 
-        .admin-sidebar .brand-header {
-            padding: 1.25rem 1.5rem;
-            color: #ffffff;
+        .sidebar-brand {
+            padding: 27px 23px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            color: #101b32;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            color: #111827;
+        }
+
+        .brand-subtitle {
+            color: #6b7280;
+            font-size: 9px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .sidebar-label {
+            font-size: 11px;
+            color: #9ca3af;
+            letter-spacing: 1.5px;
             font-weight: 700;
-            font-size: 1.15rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px 23px 10px;
         }
 
-        .admin-sidebar .nav-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748b;
-            padding: 1.25rem 1.5rem 0.5rem;
-            font-weight: 700;
-        }
-
-        .admin-sidebar .nav-link {
-            color: #94a3b8;
-            padding: 0.7rem 1.5rem;
+        /* ตัวอักษรเมนูซ้าย (บังคับเป็นสีดำ) */
+        .sidebar .nav-link {
+            color: var(--sidebar-text) !important;
+            padding: 12px 16px;
+            margin: 4px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 0.925rem;
-            font-weight: 500;
+            gap: 12px;
+            white-space: nowrap;
             transition: all 0.2s ease;
         }
 
-        .admin-sidebar .nav-link:hover,
-        .admin-sidebar .nav-link.active {
-            color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.06);
-            border-left: 4px solid var(--admin-accent);
+        .sidebar .nav-link i {
+            font-size: 18px;
+            width: 22px;
+            text-align: center;
+            color: #4b5563;
         }
 
-        .admin-sidebar .nav-link i {
-            font-size: 1.1rem;
+        .sidebar .nav-link:hover {
+            background: var(--sidebar-hover);
+            color: #000000 !important;
+        }
+        .sidebar .nav-link:hover i {
+            color: #111827;
         }
 
-        /* Main Wrapper */
-        .admin-wrapper {
-            margin-left: var(--admin-sidebar-width);
-            min-height: 100vh;
+        /* เมนูที่เลือกอยู่ (Active) */
+        .sidebar .nav-link.active {
+            background: var(--primary-blue) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+        .sidebar .nav-link.active i {
+            color: #ffffff !important;
+        }
+
+        /* Fallback for bi-crown & bi-crown-fill */
+        .bi-crown::before,
+        .bi-crown-fill::before {
+            content: "";
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.125em;
+            background-color: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 12.5A.5.5 0 0 1 2.5 12h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5zm.74-7.794a.5.5 0 0 1 .672.204L5.6 8.784l2.062-4.536a.5.5 0 0 1 .906 0L10.63 8.784l2.188-3.874a.5.5 0 0 1 .876.494l-2.5 5.5a.5.5 0 0 1-.444.296H5.25a.5.5 0 0 1-.444-.296l-2.5-5.5a.5.5 0 0 1 .434-.698z'/%3E%3Ccircle cx='2.5' cy='3.5' r='1'/%3E%3Ccircle cx='8' cy='2.5' r='1'/%3E%3Ccircle cx='13.5' cy='3.5' r='1'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 12.5A.5.5 0 0 1 2.5 12h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5zm.74-7.794a.5.5 0 0 1 .672.204L5.6 8.784l2.062-4.536a.5.5 0 0 1 .906 0L10.63 8.784l2.188-3.874a.5.5 0 0 1 .876.494l-2.5 5.5a.5.5 0 0 1-.444.296H5.25a.5.5 0 0 1-.444-.296l-2.5-5.5a.5.5 0 0 1 .434-.698z'/%3E%3Ccircle cx='2.5' cy='3.5' r='1'/%3E%3Ccircle cx='8' cy='2.5' r='1'/%3E%3Ccircle cx='13.5' cy='3.5' r='1'/%3E%3C/svg%3E") no-repeat center / contain;
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid #e5e7eb;
+            padding: 18px;
+            background: #f9fafb;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d6b46a, #f3d99e);
+            color: #101b32;
             display: flex;
-            flex-direction: column;
-            transition: all 0.3s ease;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
         }
 
-        /* Top Navbar Header */
-        .admin-header {
-            height: 64px;
-            background-color: #ffffff;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 0 1.5rem;
+        /* MAIN CONTENT */
+        .main-content {
+            min-height: 100vh;
+            margin-left: var(--sidebar-width) !important;
+            background: var(--background);
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            border-bottom: 1px solid #e9edf4;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            sticky: top;
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
-        /* Footer */
-        .admin-footer {
-            background-color: #ffffff;
-            border-top: 1px solid #e2e8f0;
-            padding: 1rem 1.5rem;
-            font-size: 0.875rem;
+        .page-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .page-subtitle {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .topbar-icon {
+            width: 39px;
+            height: 39px;
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: #64748b;
-            margin-top: auto;
+            background: white;
         }
 
-        /* Responsive Sidebar Toggle for Mobile */
-        ๑@media (max-width: 991.98px) {
-            .admin-sidebar {
-                margin-left: calc(-1 * var(--admin-sidebar-width));
+        .content-wrapper {
+            padding: 30px;
+            min-height: calc(100vh - 76px - 60px);
+        }
+
+        .content-footer {
+            padding: 18px 30px;
+            color: #64748b;
+            font-size: 11px;
+            border-top: 1px solid #e9edf4;
+            background: white;
+        }
+
+        /* RESPONSIVE */
+        @@media (min-width: 992px) {
+            .sidebar.offcanvas-lg {
+                position: fixed;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                visibility: visible !important;
+                transform: none !important;
             }
-            .admin-sidebar.show {
-                margin-left: 0;
+        }
+
+        @@media (max-width: 991.98px) {
+            .main-content {
+                margin-left: 0 !important;
             }
-            .admin-wrapper {
-                margin-left: 0;
+            .content-wrapper {
+                padding: 20px 15px;
+            }
+            .topbar {
+                padding: 0 16px;
+                height: 65px;
+            }
+            .sidebar {
+                width: 280px !important;
             }
         }
     </style>
@@ -130,128 +248,550 @@
 
 <body>
 
-    <!-- ================= SIDEBAR ================= -->
-    <aside class="admin-sidebar" id="adminSidebar">
-        <!-- Brand Header -->
-        <div class="brand-header d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-shield-lock-fill text-primary fs-4"></i>
-                <span>ADMIN PORTAL</span>
+    @{
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var userRole = Context.Session.GetString("UserRole") ?? "Admin";
+
+        var isAdmin = userRole.Equals("Admin", StringComparison.OrdinalIgnoreCase);
+        var isExecutive = userRole.Equals("Executive", StringComparison.OrdinalIgnoreCase);
+        var isManager = userRole.Equals("Manager", StringComparison.OrdinalIgnoreCase);
+        var isFrontDesk = userRole.Equals("FrontDesk", StringComparison.OrdinalIgnoreCase);
+        var isHousekeeping = userRole.Equals("Housekeeping", StringComparison.OrdinalIgnoreCase);
+        var isFinance = userRole.Equals("Finance", StringComparison.OrdinalIgnoreCase) || 
+                        userRole.Equals("Financials", StringComparison.OrdinalIgnoreCase);
+
+        // Determine default controller & action for brand link
+        string brandController = "Admin";
+        string brandAction = "Index";
+        string portalTitle = "ADMINISTRATION";
+        string topbarSubtitle = "GRAND HORIZON / ADMIN PORTAL";
+        string avatarText = "A";
+        string avatarStyle = "background: linear-gradient(135deg, #d6b46a, #f3d99e); color: #101b32;";
+        string roleBadgeName = "Administrator • ผู้ดูแลระบบ";
+
+        if (isExecutive)
+        {
+            brandController = "Executive";
+            brandAction = "Index";
+            portalTitle = "EXECUTIVE PORTAL";
+            topbarSubtitle = "GRAND HORIZON / EXECUTIVE PORTAL";
+            avatarText = "EX";
+            avatarStyle = "background: linear-gradient(135deg, #1e1b4b, #4338ca); color: #f4d898;";
+            roleBadgeName = "Executive Board • เจ้าของกิจการ";
+        }
+        else if (isManager)
+        {
+            brandController = "Manager";
+            brandAction = "Index";
+            portalTitle = "MANAGER PORTAL";
+            topbarSubtitle = "GRAND HORIZON / MANAGER PORTAL";
+            avatarText = "M";
+            avatarStyle = "background: linear-gradient(135deg, #0284c7, #0369a1); color: white;";
+            roleBadgeName = "General Manager • ผู้จัดการโรงแรม";
+        }
+        else if (isFrontDesk)
+        {
+            brandController = "FrontDesk";
+            brandAction = "Index";
+            portalTitle = "FRONT DESK PORTAL";
+            topbarSubtitle = "GRAND HORIZON / FRONT DESK";
+            avatarText = "FD";
+            avatarStyle = "background: linear-gradient(135deg, #059669, #10b981); color: white;";
+            roleBadgeName = "Front Desk Staff • พนักงานต้อนรับ";
+        }
+        else if (isHousekeeping)
+        {
+            brandController = "Housekeeping";
+            brandAction = "Index";
+            portalTitle = "HOUSEKEEPING PORTAL";
+            topbarSubtitle = "GRAND HORIZON / HOUSEKEEPING";
+            avatarText = "HK";
+            avatarStyle = "background: linear-gradient(135deg, #d97706, #f59e0b); color: white;";
+            roleBadgeName = "Housekeeping Staff • แผนกแม่บ้าน";
+        }
+        else if (isFinance)
+        {
+            brandController = "Admin";
+            brandAction = "PaymentList";
+            portalTitle = "FINANCIAL PORTAL";
+            topbarSubtitle = "GRAND HORIZON / FINANCIAL PORTAL";
+            avatarText = "F";
+            avatarStyle = "background-color: #0d6efd; color: white;";
+            roleBadgeName = "Financial Officer • ฝ่ายการเงิน";
+        }
+
+        var userName = Context.Session.GetString("UserName") ?? roleBadgeName.Split('•')[0].Trim();
+    }
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column"
+           tabindex="-1" id="adminSidebar">
+
+        <div class="sidebar-brand">
+            <a asp-controller="@brandController"
+               asp-action="@brandAction"
+               class="text-decoration-none d-flex align-items-center gap-2">
+
+                <!-- ไอคอนตึกสีน้ำเงินเหมือนหน้าเว็บไซต์หลัก -->
+                <div class="fs-3 text-primary">
+                    <i class="bi bi-buildings-fill"></i>
+                </div>
+
+                <div>
+                    <div class="brand-name" style="font-size: 15px; font-weight: 800; color: #111827;">GRAND HORIZON</div>
+                    <div class="brand-subtitle" style="font-size: 9px; color: #6b7280; letter-spacing: 1.5px;">
+                        @portalTitle
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        @if (isAdmin)
+        {
+            <!-- เมนูสำหรับแอดมิน (Admin ดูได้ทุกหน้า) -->
+            <div class="sidebar-label">ADMINISTRATION</div>
+
+            <ul class="nav flex-column">
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Admin" && currentAction == "Index" ? "active" : "")">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        Dashboard (ภาพรวม)
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="BookingList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "BookingList" ? "active" : "")">
+                        <i class="bi bi-calendar2-check"></i>
+                        รายการจองห้องพัก
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="RoomManagement"
+                       class="nav-link @(currentController == "Admin" && currentAction == "RoomManagement" ? "active" : "")">
+                        <i class="bi bi-door-open"></i>
+                        จัดการห้องพัก
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="UserList"
+                       class="nav-link @(currentController == "Admin" && (currentAction == "UserList" || currentAction == "AddUser") ? "active" : "")">
+                        <i class="bi bi-people"></i>
+                        จัดการสมาชิก & ผู้ใช้
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sidebar-label">OPERATIONS & PORTALS</div>
+
+            <ul class="nav flex-column">
+
+                <li>
+                    <a asp-controller="FrontDesk"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "FrontDesk" ? "active" : "")">
+                        <i class="bi bi-layout-text-window-reverse"></i>
+                        ผังห้องพัก Front Desk
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Housekeeping"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Housekeeping" ? "active" : "")">
+                        <i class="bi bi-stars"></i>
+                        แผนกแม่บ้าน (Housekeeping)
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Manager"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Manager" && currentAction == "Index" ? "active" : "")">
+                        <i class="bi bi-briefcase"></i>
+                        ผู้จัดการโรงแรม (Manager)
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Executive"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Executive" ? "active" : "")">
+                        <i class="fa-solid fa-crown bi-crown"></i>
+                        บอร์ดบริหาร (Executive)
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="sidebar-label">FINANCE & REPORTS</div>
+
+            <ul class="nav flex-column">
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="PaymentList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "PaymentList" ? "active" : "")">
+                        <i class="bi bi-credit-card"></i>
+                        ตรวจสอบการชำระเงิน
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="Reports"
+                       class="nav-link @(currentController == "Admin" && currentAction == "Reports" ? "active" : "")">
+                        <i class="bi bi-bar-chart-line"></i>
+                        รายงานสถิติ & การเงิน
+                    </a>
+                </li>
+
+            </ul>
+        }
+        else if (isExecutive)
+        {
+            <!-- เมนูเจ้าของกิจการ / ผู้บริหาร (Executive) -->
+            <div class="sidebar-label">EXECUTIVE BOARD</div>
+
+            <ul class="nav flex-column">
+                <li>
+                    <a asp-controller="Executive"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Executive" && currentAction == "Index" ? "active" : "")">
+                        <i class="fa-solid fa-crown bi-crown-fill"></i>
+                        Dashboard ผู้บริหาร
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Manager"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Manager" && currentAction == "Index" ? "active" : "")">
+                        <i class="bi bi-briefcase"></i>
+                        สรุปภาพรวมฝ่ายปฏิบัติการ
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Manager"
+                       asp-action="Room"
+                       class="nav-link @(currentController == "Manager" && currentAction == "Room" ? "active" : "")">
+                        <i class="bi bi-tags"></i>
+                        ประเภทห้องพัก & ราคา
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-label">FINANCE & ANALYTICS</div>
+
+            <ul class="nav flex-column">
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="Reports"
+                       class="nav-link @(currentController == "Admin" && currentAction == "Reports" ? "active" : "")">
+                        <i class="bi bi-bar-chart-line"></i>
+                        รายงานสถิติ & การเงิน
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="PaymentList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "PaymentList" ? "active" : "")">
+                        <i class="bi bi-credit-card"></i>
+                        ตรวจสอบการชำระเงิน
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="BookingList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "BookingList" ? "active" : "")">
+                        <i class="bi bi-calendar2-check"></i>
+                        รายการจองห้องพัก
+                    </a>
+                </li>
+            </ul>
+        }
+        else if (isManager)
+        {
+            <!-- เมนูผู้จัดการโรงแรม (Manager) -->
+            <div class="sidebar-label">HOTEL MANAGEMENT</div>
+
+            <ul class="nav flex-column">
+                <li>
+                    <a asp-controller="Manager"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Manager" && currentAction == "Index" ? "active" : "")">
+                        <i class="bi bi-speedometer2"></i>
+                        Dashboard ผู้จัดการ
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Manager"
+                       asp-action="Room"
+                       class="nav-link @(currentController == "Manager" && currentAction == "Room" ? "active" : "")">
+                        <i class="bi bi-sliders"></i>
+                        ประเภทห้องพัก & ราคา
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="RoomManagement"
+                       class="nav-link @(currentController == "Admin" && currentAction == "RoomManagement" ? "active" : "")">
+                        <i class="bi bi-door-open"></i>
+                        จัดการห้องพัก (50 ห้อง)
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-label">OPERATIONS & REPORTS</div>
+
+            <ul class="nav flex-column">
+                <li>
+                    <a asp-controller="FrontDesk"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "FrontDesk" ? "active" : "")">
+                        <i class="bi bi-layout-text-window-reverse"></i>
+                        ผังห้องพัก Front Desk
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Housekeeping"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Housekeeping" ? "active" : "")">
+                        <i class="bi bi-stars"></i>
+                        งานทำความสะอาดแม่บ้าน
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="BookingList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "BookingList" ? "active" : "")">
+                        <i class="bi bi-calendar2-check"></i>
+                        รายการจองห้องพัก
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="Reports"
+                       class="nav-link @(currentController == "Admin" && currentAction == "Reports" ? "active" : "")">
+                        <i class="bi bi-bar-chart-line"></i>
+                        รายงานสถิติ & การเงิน
+                    </a>
+                </li>
+            </ul>
+        }
+        else if (isFrontDesk)
+        {
+            <!-- เมนูพนักงานต้อนรับ (Front Desk) -->
+            <div class="sidebar-label">FRONT DESK OPERATIONS</div>
+
+            <ul class="nav flex-column">
+                <li>
+                    <a asp-controller="FrontDesk"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "FrontDesk" && currentAction == "Index" ? "active" : "")">
+                        <i class="bi bi-layout-text-window-reverse"></i>
+                        ผังห้องพัก (Room Grid)
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="BookingList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "BookingList" ? "active" : "")">
+                        <i class="bi bi-calendar2-check"></i>
+                        รายการจองห้องพัก
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Housekeeping"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Housekeeping" ? "active" : "")">
+                        <i class="bi bi-stars"></i>
+                        สถานะงานแม่บ้าน
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="RoomManagement"
+                       class="nav-link @(currentController == "Admin" && currentAction == "RoomManagement" ? "active" : "")">
+                        <i class="bi bi-door-open"></i>
+                        ดูสถานะห้องพักทั้งหมด
+                    </a>
+                </li>
+            </ul>
+        }
+        else if (isHousekeeping)
+        {
+            <!-- เมนูพนักงานแม่บ้าน (Housekeeping) -->
+            <div class="sidebar-label">HOUSEKEEPING OPERATIONS</div>
+
+            <ul class="nav flex-column">
+                <li>
+                    <a asp-controller="Housekeeping"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "Housekeeping" && currentAction == "Index" ? "active" : "")">
+                        <i class="bi bi-stars"></i>
+                        ผังงานทำความสะอาดห้อง
+                    </a>
+                </li>
+                <li>
+                    <a asp-controller="FrontDesk"
+                       asp-action="Index"
+                       class="nav-link @(currentController == "FrontDesk" ? "active" : "")">
+                        <i class="bi bi-layout-text-window-reverse"></i>
+                        ตรวจสอบผังห้องพัก
+                    </a>
+                </li>
+            </ul>
+        }
+        else if (isFinance)
+        {
+            <!-- เมนูการเงิน (Financials) -->
+            <div class="sidebar-label">FINANCIAL MENU</div>
+
+            <ul class="nav flex-column">
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="PaymentList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "PaymentList" ? "active" : "")">
+                        <i class="bi bi-credit-card"></i>
+                        ตรวจสอบการชำระเงิน
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="Reports"
+                       class="nav-link @(currentController == "Admin" && currentAction == "Reports" ? "active" : "")">
+                        <i class="bi bi-bar-chart-line"></i>
+                        รายงานสถิติ & การเงิน
+                    </a>
+                </li>
+
+                <li>
+                    <a asp-controller="Admin"
+                       asp-action="BookingList"
+                       class="nav-link @(currentController == "Admin" && currentAction == "BookingList" ? "active" : "")">
+                        <i class="bi bi-calendar2-check"></i>
+                        รายการจองห้องพัก
+                    </a>
+                </li>
+
+            </ul>
+        }
+
+        <div class="sidebar-label">SYSTEM</div>
+
+        <ul class="nav flex-column">
+            <li>
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="nav-link">
+                    <i class="bi bi-house"></i>
+                    กลับสู่หน้าเว็บไซต์
+                </a>
+            </li>
+        </ul>
+
+        <div class="mt-auto sidebar-bottom">
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="admin-avatar" style="@avatarStyle">
+                    @avatarText
+                </div>
+
+                <div class="flex-grow-1 text-truncate">
+                    <div class="fw-semibold small text-truncate" style="color: #111827;">
+                        @userName
+                    </div>
+                    <div class="text-secondary" style="font-size:10px;">
+                        @roleBadgeName
+                    </div>
+                </div>
+
+                <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn text-danger p-0 border-0 bg-transparent" title="ออกจากระบบ">
+                        <i class="bi bi-box-arrow-right fs-5"></i>
+                    </button>
+                </form>
+
             </div>
-            <button class="btn btn-link text-white-50 d-lg-none p-0" id="sidebarClose">
-                <i class="bi bi-x-lg fs-5"></i>
-            </button>
         </div>
 
-        <!-- Navigation Menu -->
-        <div class="py-2 overflow-y-auto" style="max-height: calc(100vh - 64px);">
-            <div class="nav-label">ภาพรวมระบบ</div>
-            <a href="#" class="nav-link active">
-                <i class="bi bi-speedometer2"></i> แดชบอร์ด (Dashboard)
-            </a>
-
-            <div class="nav-label">การจัดการงาน</div>
-            <a href="#" class="nav-link">
-                <i class="bi bi-calendar-check"></i> รายการจองห้องพัก
-            </a>
-            <a href="#" class="nav-link">
-                <i class="bi bi-door-open"></i> จัดการห้องพัก & ประเภท
-            </a>
-            <a href="#" class="nav-link">
-                <i class="bi bi-people"></i> จัดการสมาชิก / ผู้ใช้
-            </a>
-
-            <div class="nav-label">การเงิน & รายงาน</div>
-            <a href="#" class="nav-link">
-                <i class="bi bi-receipt"></i> ตรวจสอบการชำระเงิน
-            </a>
-            <a href="#" class="nav-link">
-                <i class="bi bi-bar-chart-line"></i> รายงานสถิติ
-            </a>
-
-            <div class="nav-label">ตั้งค่าระบบ</div>
-            <a href="#" class="nav-link">
-                <i class="bi bi-gear"></i> ตั้งค่าทั่วไป
-            </a>
-            <a asp-controller="Home" asp-action="Index" class="nav-link text-warning mt-3">
-                <i class="bi bi-box-arrow-left"></i> กลับสู่หน้าผู้ใช้ทั่วไป
-            </a>
-        </div>
     </aside>
 
-    <!-- ================= MAIN WRAPPER ================= -->
-    <div class="admin-wrapper">
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
 
-        <!-- Top Header Navbar -->
-        <header class="admin-header">
-            <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-light border-0 d-lg-none" id="sidebarToggle">
-                    <i class="bi bi-list fs-4"></i>
-                </button>
-                <h5 class="fw-bold mb-0 text-dark">@ViewData["Title"]</h5>
-            </div>
+        <!-- TOPBAR -->
+        <header class="topbar">
 
-            <!-- Right User Profile -->
-            <div class="d-flex align-items-center gap-3">
-                <div class="dropdown">
-                    <button class="btn btn-light rounded-circle p-2 position-relative" type="button" data-bs-toggle="dropdown">
-                        <i class="bi bi-bell fs-5"></i>
-                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
-                        <li><h6 class="dropdown-header">การแจ้งเตือน</h6></li>
-                        <li><a class="dropdown-item small" href="#">มีการจองใหม่ #GH-2026-991</a></li>
-                        <li><a class="dropdown-item small" href="#">การชำระเงินรอตรวจสอบ (1)</a></li>
-                    </ul>
+            <button class="btn topbar-icon d-lg-none me-3"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#adminSidebar">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <div>
+                <div class="page-title">
+                    @ViewData["Title"]
                 </div>
 
-                <div class="vr mx-1"></div>
-
-                <div class="dropdown">
-                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle gap-2 text-dark" data-bs-toggle="dropdown">
-                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px;">
-                            A
-                        </div>
-                        <span class="fw-semibold small d-none d-md-inline">Administrator</span>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
-                        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> โปรไฟล์</a></li>
-                        <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> ตั้งค่า</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-right me-2"></i> ออกจากระบบ</a></li>
-                    </ul>
+                <div class="page-subtitle">
+                    @topbarSubtitle
                 </div>
             </div>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+
+                <div class="topbar-icon">
+                    <i class="bi bi-bell"></i>
+                </div>
+
+                <div class="admin-avatar"
+                     style="width:35px;height:35px; @avatarStyle">
+                    @avatarText
+                </div>
+
+            </div>
+
         </header>
 
-        <!-- Main Content Area -->
-        <main class="p-4 flex-grow-1">
+        <!-- PAGE CONTENT -->
+        <main class="content-wrapper">
+
             @RenderBody()
+
         </main>
 
-        <!-- Footer -->
-        <footer class="admin-footer d-flex justify-content-between align-items-center">
-            <div>© 2026 Grand Horizon Hotel - Admin Management System</div>
-            <div>v1.0.0</div>
+        <!-- FOOTER -->
+        <footer class="content-footer d-flex justify-content-between flex-wrap gap-2">
+            <span>
+                © 2026 GRAND HORIZON HOTEL & RESORT
+            </span>
+
+            <span>
+                Premium Hotel Management System
+            </span>
         </footer>
 
     </div>
 
-    <!-- Scripts -->
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script>
-        // Toggle Mobile Sidebar
-        document.getElementById('sidebarToggle')?.addEventListener('click', function () {
-            document.getElementById('adminSidebar').classList.toggle('show');
-        });
-        document.getElementById('sidebarClose')?.addEventListener('click', function () {
-            document.getElementById('adminSidebar').classList.remove('show');
-        });
-    </script>
-
     @await RenderSectionAsync("Scripts", required: false)
-</body>
 
+</body>
 </html>

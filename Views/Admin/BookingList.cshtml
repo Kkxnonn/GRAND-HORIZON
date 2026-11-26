@@ -1,0 +1,163 @@
+@model IEnumerable<Suphitchaya_0301_L3.Models.Booking>
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "รายการจองห้องพัก";
+}
+
+<div class="container-fluid px-0">
+    
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h4 class="fw-bold text-dark mb-1">รายการจองห้องพักทั้งหมด (Bookings)</h4>
+            <p class="text-muted small mb-0">ตรวจสอบ วันเวลาที่จอง และจัดการสถานะการจองห้องพัก (@(Model?.Count() ?? 0) รายการทั้งหมด)</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-controller="Booking" asp-action="Create" class="btn btn-primary btn-sm px-3 rounded-pill">
+                <i class="bi bi-plus-lg me-1"></i> สร้างการจองใหม่
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 small py-2.5 px-3 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Booking Table Card -->
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light text-secondary small text-uppercase">
+                    <tr>
+                        <th class="py-3">รหัสการจอง / วันเวลาที่จอง</th>
+                        <th class="py-3">ผู้เข้าพัก</th>
+                        <th class="py-3">ห้องพัก & ประเภท</th>
+                        <th class="py-3">วันเช็กอิน - เช็กเอาต์</th>
+                        <th class="py-3">ยอดชำระ</th>
+                        <th class="py-3">สถานะการจอง</th>
+                        <th class="py-3 text-end">จัดการสถานะ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-bold text-dark">@item.BookingCode</div>
+                                    <div class="text-muted" style="font-size: 11px;">
+                                        <i class="bi bi-clock me-1"></i> จองเมื่อ: @item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm น.")
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark">@item.GuestName</div>
+                                    <div class="text-muted" style="font-size: 11px;">@item.GuestEmail</div>
+                                    @if (!string.IsNullOrEmpty(item.GuestPhone))
+                                    {
+                                        <div class="text-muted" style="font-size: 10px;">@item.GuestPhone</div>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="fw-medium text-dark">@(item.RoomType?.Name ?? "ห้องพัก")</span>
+                                    <div class="text-muted" style="font-size: 11px;">
+                                        @if (item.Room != null)
+                                        {
+                                            <span class="badge bg-primary-subtle text-primary">ห้อง @item.Room.RoomNumber (ชั้น @item.Room.Floor)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-light text-secondary border">รอจัดสรรห้อง</span>
+                                        }
+                                        (@item.NumberOfNights คืน)
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="small fw-semibold text-dark">@item.CheckInDate.ToString("dd MMM yyyy")</div>
+                                    <div class="text-muted" style="font-size: 11px;">ถึง @item.CheckOutDate.ToString("dd MMM yyyy")</div>
+                                </td>
+                                <td class="fw-bold text-primary">฿@item.TotalAmount.ToString("N0")</td>
+                                <td>
+                                    @if (item.Status == "ยืนยันแล้ว")
+                                    {
+                                        <span class="badge bg-success-subtle text-success px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-check-circle-fill me-1"></i> ยืนยันแล้ว
+                                        </span>
+                                    }
+                                    else if (item.Status == "รอชำระเงิน")
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-clock-fill me-1"></i> รอชำระเงิน
+                                        </span>
+                                    }
+                                    else if (item.Status == "เข้าพักเรียบร้อยแล้ว")
+                                    {
+                                        <span class="badge bg-light text-secondary border px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            <i class="bi bi-building me-1"></i> เข้าพักเรียบร้อยแล้ว
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary-subtle text-secondary px-2.5 py-1.5 rounded-pill fw-semibold" style="font-size: 11px;">
+                                            @item.Status
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="dropdown d-inline-block">
+                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle rounded-pill px-3 py-1" 
+                                                type="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-size: 12px;">
+                                            เปลี่ยนสถานะ
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 py-1" style="font-size: 13px;">
+                                            <li>
+                                                <form asp-controller="Admin" asp-action="UpdateBookingStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="bookingId" value="@item.Id" />
+                                                    <input type="hidden" name="status" value="ยืนยันแล้ว" />
+                                                    <button type="submit" class="btn btn-link dropdown-item text-success py-1.5 px-3">
+                                                        <i class="bi bi-check-circle me-2"></i> ยืนยันแล้ว
+                                                    </button>
+                                                </form>
+                                            </li>
+                                            <li>
+                                                <form asp-controller="Admin" asp-action="UpdateBookingStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="bookingId" value="@item.Id" />
+                                                    <input type="hidden" name="status" value="เข้าพักเรียบร้อยแล้ว" />
+                                                    <button type="submit" class="btn btn-link dropdown-item text-primary py-1.5 px-3">
+                                                        <i class="bi bi-door-open me-2"></i> เข้าพักเรียบร้อยแล้ว
+                                                    </button>
+                                                </form>
+                                            </li>
+                                            <li>
+                                                <form asp-controller="Admin" asp-action="UpdateBookingStatus" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="bookingId" value="@item.Id" />
+                                                    <input type="hidden" name="status" value="ยกเลิก" />
+                                                    <button type="submit" class="btn btn-link dropdown-item text-danger py-1.5 px-3">
+                                                        <i class="bi bi-x-circle me-2"></i> ยกเลิกการจอง
+                                                    </button>
+                                                </form>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">ไม่พบข้อมูลรายการจองห้องพักในระบบ</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

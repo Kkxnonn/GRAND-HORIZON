@@ -1,80 +1,846 @@
+
 @{
     Layout = "_HomeLayout";
-    ViewData["Title"] = "ห้องพัก & ซูท";
+    ViewData["Title"] = "ค้นหาห้องพัก";
 }
 
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
-    <div>
-        <h3 class="fw-bold text-dark mb-1">ห้องพัก & ห้องซูททั้งหมด</h3>
-        <p class="text-muted small mb-0">เลือกห้องพักที่เหมาะกับการเดินทางของคุณ พร้อมรับข้อเสนอที่ดีที่สุด</p>
+<style>
+    .rooms-page {
+        background: #f5f7fb;
+        min-height: 700px;
+        padding: 28px 0 50px;
+    }
+
+    .search-sidebar {
+        background: white;
+        border: 1px solid #e5e9f0;
+        border-radius: 12px;
+        padding: 20px;
+        position: sticky;
+        top: 90px;
+    }
+
+    .filter-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #25334a;
+        margin-bottom: 12px;
+    }
+
+    .filter-section {
+        border-bottom: 1px solid #edf0f4;
+        padding: 16px 0;
+    }
+
+    .room-card {
+        background: white;
+        border: 1px solid #dce2eb;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 18px;
+        transition: .2s;
+    }
+
+    .room-card:hover {
+        box-shadow: 0 5px 18px rgba(0,0,0,.08);
+        transform: translateY(-2px);
+    }
+
+    .room-image {
+        width: 100%;
+        height: 100%;
+        min-height: 260px;
+        object-fit: cover;
+    }
+
+    .room-name {
+        color: #17233b;
+        font-weight: 800;
+        font-size: 20px;
+    }
+
+    .room-price {
+        color: #1769ff;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .room-feature {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 9px;
+    }
+
+    .room-feature i {
+        color: #1769ff;
+        margin-right: 7px;
+    }
+
+    .room-tag {
+        background: #eaf2ff;
+        color: #1769ff;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 12px;
+    }
+
+    .search-banner {
+        background: #fff0e7;
+        border: 1px solid #f4d5c5;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-bottom: 22px;
+    }
+
+    .room-search {
+        background: white;
+        border: 1px solid #e2e8f0;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .room-search input,
+    .room-search select {
+        border: 1px solid #dce2eb;
+        border-radius: 7px;
+        padding: 10px;
+    }
+
+    .room-result {
+        font-size: 19px;
+        font-weight: 800;
+        color: #263449;
+    }
+
+    @@media(max-width: 991px) {
+        .search-sidebar {
+            position: static;
+            margin-bottom: 20px;
+        }
+
+        .room-image {
+            height: 240px;
+        }
+    }
+</style>
+
+
+<div class="rooms-page">
+
+    <div class="container-fluid px-lg-4">
+
+        <div class="row g-4">
+
+            <!-- LEFT SIDEBAR -->
+
+            <div class="col-lg-3">
+
+                <div class="search-sidebar">
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-sliders text-primary"></i>
+                        ค้นหาห้องพัก
+                    </h5>
+
+                    <!-- SEARCH -->
+
+                    <div class="mb-3">
+
+                        <input type="text"
+                               id="searchRoom"
+                               class="form-control"
+                               placeholder="ค้นหาชื่อห้องพัก..." />
+
+                    </div>
+
+                    <!-- PRICE -->
+
+                    <div class="filter-section">
+
+                        <div class="filter-title">
+                            ราคาต่อคืน
+                        </div>
+
+                        <input type="range"
+                               id="priceFilter"
+                               class="form-range"
+                               min="1000"
+                               max="10000"
+                               step="100"
+                               value="10000" />
+
+                        <div class="d-flex justify-content-between small">
+                            <span>฿1,000</span>
+                            <strong id="priceValue">฿10,000</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- ROOM TYPE -->
+
+                    <div class="filter-section">
+
+                        <div class="filter-title">
+                            ประเภทห้องพัก
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input room-type"
+                                   type="checkbox"
+                                   value="Deluxe Sea View"
+                                   id="deluxe">
+                            <label class="form-check-label small"
+                                   for="deluxe">
+                                Deluxe Sea View
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input room-type"
+                                   type="checkbox"
+                                   value="Family Room"
+                                   id="family">
+                            <label class="form-check-label small"
+                                   for="family">
+                                Family Room
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input room-type"
+                                   type="checkbox"
+                                   value="Grand Horizon Suite"
+                                   id="suite">
+                            <label class="form-check-label small"
+                                   for="suite">
+                                Grand Horizon Suite
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <!-- GUESTS -->
+
+                    <div class="filter-section">
+
+                        <div class="filter-title">
+                            จำนวนผู้เข้าพัก
+                        </div>
+
+                        <select id="guestFilter"
+                                class="form-select">
+
+                            <option value="0">ทั้งหมด</option>
+                            <option value="2">2 คนขึ้นไป</option>
+                            <option value="3">3 คนขึ้นไป</option>
+                            <option value="4">4 คนขึ้นไป</option>
+                            <option value="6">6 คนขึ้นไป</option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="button"
+                            id="resetFilter"
+                            class="btn btn-outline-secondary w-100 mt-3">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        ล้างตัวกรอง
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT CONTENT -->
+
+            <div class="col-lg-9">
+
+                <!-- PRICE POLICY BANNER -->
+                <div class="search-banner d-flex align-items-center justify-content-between p-3 rounded-4 mb-4" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-left: 5px solid #2563eb;">
+                    <div>
+                        <h6 class="fw-bold text-primary mb-1">
+                            <i class="bi bi-calendar2-check-fill me-2"></i>
+                            ระบบราคามาตรฐานเท่ากันทุกวัน (Fixed Standard Rate)
+                        </h6>
+                        <small class="text-secondary">
+                            เลือกวันเช็กอินและเช็กเอาต์ได้ตามต้องการ อัตราค่าห้องพักคงที่เท่ากันทุกวัน ไม่มีบวกเพิ่มช่วงวันหยุด
+                        </small>
+                    </div>
+                    <span class="badge bg-primary px-3 py-2 rounded-pill fw-semibold">
+                        <i class="bi bi-tag me-1"></i> ราคามาตรฐานทุกวัน
+                    </span>
+                </div>
+
+                <!-- SEARCH BAR -->
+
+                <div class="room-search mb-4 p-3 bg-white border rounded-4 shadow-sm">
+
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-md-5">
+
+                            <label class="small fw-semibold mb-1">
+                                <i class="bi bi-calendar-check text-primary me-1"></i> วันที่เช็กอิน
+                            </label>
+
+                            <input type="date"
+                                   id="checkIn"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                                   value="@(ViewBag.CheckIn ?? DateTime.Today.ToString("yyyy-MM-dd"))"
+                                   class="form-control"
+                                   onchange="onRoomSearchDateChange()">
+
+                        </div>
+
+                        <div class="col-md-5">
+
+                            <label class="small fw-semibold mb-1">
+                                <i class="bi bi-calendar-x text-primary me-1"></i> วันที่เช็กเอาต์
+                            </label>
+
+                            <input type="date"
+                                   id="checkOut"
+                                   min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")"
+                                   value="@(ViewBag.CheckOut ?? DateTime.Today.AddDays(1).ToString("yyyy-MM-dd"))"
+                                   class="form-control"
+                                   onchange="onRoomSearchDateChange()">
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <button type="button"
+                                    id="dateSearch"
+                                    class="btn btn-primary w-100 fw-bold">
+
+                                <i class="bi bi-search me-1"></i> ตรวจสอบ
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT -->
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div class="room-result">
+                        ห้องพักทั้งหมดของ Grand Horizon
+                    </div>
+
+                    <span class="text-muted small">
+                        <span id="resultCount">3</span> ประเภทห้องพัก
+                    </span>
+
+                </div>
+
+
+                <!-- DELUXE -->
+
+                <div class="room-card room-item"
+                     data-name="Deluxe Sea View"
+                     data-price="2800"
+                     data-guests="3">
+
+                    <div class="row g-0">
+
+                        <div class="col-md-4">
+
+                            <img class="room-image"
+                                 src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800"
+                                 alt="Deluxe Sea View">
+
+                        </div>
+
+                        <div class="col-md-5 p-3">
+
+                            <span class="badge bg-primary mb-2">
+                                <i class="bi bi-star-fill"></i>
+                                ห้องแนะนำ
+                            </span>
+
+                            <h5 class="room-name">
+                                Deluxe Sea View
+                            </h5>
+
+                            <p class="text-muted small">
+                                ห้องพักวิวทะเล บรรยากาศผ่อนคลาย
+                                พร้อมสิ่งอำนวยความสะดวกครบครัน
+                            </p>
+
+                            <div class="room-feature">
+                                <i class="bi bi-people"></i>
+                                รองรับผู้เข้าพักสูงสุด 3 คน
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-rulers"></i>
+                                ขนาด 35 ตารางเมตร
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-building"></i>
+                                ชั้น 1–2
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-water"></i>
+                                Sea View
+                            </div>
+
+                            <span class="room-tag">
+                                Wi-Fi ฟรี
+                            </span>
+
+                            <span class="room-tag">
+                                เตียง King Size
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-3 border-start p-3 d-flex flex-column justify-content-between">
+
+                            <div class="text-end">
+
+                                <span class="text-success small fw-bold">
+                                    ● พร้อมให้บริการ
+                                </span>
+
+                            </div>
+
+                            <div class="text-end">
+
+                                <div class="room-price">
+                                    ฿2,800
+                                </div>
+
+                                <small class="text-muted d-block mb-1">
+                                    ราคาต่อคืน
+                                </small>
+                                <div class="text-success small fw-semibold mb-3">
+                                    <i class="bi bi-shield-check"></i> ราคาเท่ากันทุกวัน
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex flex-column gap-2">
+                                <a asp-controller="Booking"
+                                   asp-action="Create"
+                                   asp-route-roomName="Deluxe Sea View"
+                                   class="btn btn-primary w-100 fw-semibold room-book-btn"
+                                   data-room="Deluxe Sea View">
+                                    <i class="bi bi-calendar-check me-1"></i> จองห้องพัก
+                                </a>
+                                <a asp-controller="Home"
+                                   asp-action="RoomDetails"
+                                   asp-route-roomName="Deluxe Sea View"
+                                   class="btn btn-outline-primary w-100 room-detail-btn"
+                                   data-room="Deluxe Sea View">
+                                    ดูรายละเอียด
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FAMILY ROOM -->
+
+                <div class="room-card room-item"
+                     data-name="Family Room"
+                     data-price="4200"
+                     data-guests="4">
+
+                    <div class="row g-0">
+
+                        <div class="col-md-4">
+
+                            <img class="room-image"
+                                 src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800"
+                                 alt="Family Room">
+
+                        </div>
+
+                        <div class="col-md-5 p-3">
+
+                            <span class="badge bg-success mb-2">
+                                เหมาะสำหรับครอบครัว
+                            </span>
+
+                            <h5 class="room-name">
+                                Family Room
+                            </h5>
+
+                            <p class="text-muted small">
+                                ห้องพักขนาดใหญ่
+                                เหมาะสำหรับครอบครัวและกลุ่มเพื่อน
+                            </p>
+
+                            <div class="room-feature">
+                                <i class="bi bi-people"></i>
+                                รองรับผู้เข้าพักสูงสุด 4 คน
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-rulers"></i>
+                                ขนาด 50 ตารางเมตร
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-building"></i>
+                                ชั้น 3–4
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-tree"></i>
+                                Garden View
+                            </div>
+
+                            <span class="room-tag">
+                                Wi-Fi ฟรี
+                            </span>
+
+                            <span class="room-tag">
+                                เตียง 3 เตียง
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-3 border-start p-3 d-flex flex-column justify-content-between">
+
+                            <div class="text-end">
+
+                                <span class="text-success small fw-bold">
+                                    ● พร้อมให้บริการ
+                                </span>
+
+                            </div>
+
+                            <div class="text-end">
+
+                                <div class="room-price">
+                                    ฿4,200
+                                </div>
+
+                                <small class="text-muted d-block mb-1">
+                                    ราคาต่อคืน
+                                </small>
+                                <div class="text-success small fw-semibold mb-3">
+                                    <i class="bi bi-shield-check"></i> ราคาเท่ากันทุกวัน
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex flex-column gap-2">
+                                <a asp-controller="Booking"
+                                   asp-action="Create"
+                                   asp-route-roomName="Family Room"
+                                   class="btn btn-primary w-100 fw-semibold room-book-btn"
+                                   data-room="Family Room">
+                                    <i class="bi bi-calendar-check me-1"></i> จองห้องพัก
+                                </a>
+                                <a asp-controller="Home"
+                                   asp-action="RoomDetails"
+                                   asp-route-roomName="Family Room"
+                                   class="btn btn-outline-primary w-100 room-detail-btn"
+                                   data-room="Family Room">
+                                    ดูรายละเอียด
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRAND HORIZON SUITE -->
+
+                <div class="room-card room-item"
+                     data-name="Grand Horizon Suite"
+                     data-price="6500"
+                     data-guests="6">
+
+                    <div class="row g-0">
+
+                        <div class="col-md-4">
+
+                            <img class="room-image"
+                                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+                                 alt="Grand Horizon Suite">
+
+                        </div>
+
+                        <div class="col-md-5 p-3">
+
+                            <span class="badge bg-warning text-dark mb-2">
+                                Premium Suite
+                            </span>
+
+                            <h5 class="room-name">
+                                Grand Horizon Suite
+                            </h5>
+
+                            <p class="text-muted small">
+                                ห้องพักระดับพรีเมียม
+                                พร้อมพื้นที่นั่งเล่นแยกเป็นสัดส่วน
+                            </p>
+
+                            <div class="room-feature">
+                                <i class="bi bi-people"></i>
+                                รองรับผู้เข้าพักสูงสุด 6 คน
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-rulers"></i>
+                                ขนาด 85 ตารางเมตร
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-building"></i>
+                                ชั้น 5
+                            </div>
+
+                            <div class="room-feature">
+                                <i class="bi bi-stars"></i>
+                                Panoramic View
+                            </div>
+
+                            <span class="room-tag">
+                                Premium Service
+                            </span>
+
+                            <span class="room-tag">
+                                ห้องนั่งเล่นส่วนตัว
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-3 border-start p-3 d-flex flex-column justify-content-between">
+
+                            <div class="text-end">
+
+                                <span class="text-success small fw-bold">
+                                    ● พร้อมให้บริการ
+                                </span>
+
+                            </div>
+
+                            <div class="text-end">
+
+                                <div class="room-price">
+                                    ฿6,500
+                                </div>
+
+                                <small class="text-muted d-block mb-1">
+                                    ราคาต่อคืน
+                                </small>
+                                <div class="text-success small fw-semibold mb-3">
+                                    <i class="bi bi-shield-check"></i> ราคาเท่ากันทุกวัน
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex flex-column gap-2">
+                                <a asp-controller="Booking"
+                                   asp-action="Create"
+                                   asp-route-roomName="Grand Horizon Suite"
+                                   class="btn btn-primary w-100 fw-semibold room-book-btn"
+                                   data-room="Grand Horizon Suite">
+                                    <i class="bi bi-calendar-check me-1"></i> จองห้องพัก
+                                </a>
+                                <a asp-controller="Home"
+                                   asp-action="RoomDetails"
+                                   asp-route-roomName="Grand Horizon Suite"
+                                   class="btn btn-outline-primary w-100 room-detail-btn"
+                                   data-room="Grand Horizon Suite">
+                                    ดูรายละเอียด
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NO RESULT -->
+
+                <div id="noResult"
+                     class="alert alert-light text-center d-none">
+
+                    <i class="bi bi-search fs-2 text-muted"></i>
+
+                    <p class="mt-2 mb-0">
+                        ไม่พบห้องพักที่ตรงกับเงื่อนไข
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-    <!-- Status Indicator Legend -->
-    <div class="d-flex gap-3 text-xs fw-semibold">
-        <span class="d-flex align-items-center gap-1"><i class="bi bi-circle-fill text-success"></i> ห้องว่าง</span>
-        <span class="d-flex align-items-center gap-1"><i class="bi bi-circle-fill text-warning"></i> กำลังทำความสะอาด</span>
-        <span class="d-flex align-items-center gap-1"><i class="bi bi-circle-fill text-danger"></i> ห้องเต็ม</span>
-    </div>
+
 </div>
 
-<div class="row g-4">
-    <!-- Room Item 1 -->
-    <div class="col-12 col-lg-6">
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
-            <div class="position-relative">
-                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" 
-                     class="w-100 object-fit-cover" style="height: 220px;" alt="Deluxe Room">
-                <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">
-                    <i class="bi bi-check-circle me-1"></i> ห้องว่าง
-                </span>
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <h4 class="fw-bold text-dark mb-0">Deluxe Ocean View</h4>
-                    <div class="text-end">
-                        <span class="fs-4 fw-bold text-primary">฿3,200</span>
-                        <span class="text-muted small">/ คืน</span>
-                    </div>
-                </div>
-                <p class="text-muted small mb-3">ห้องพักวิวทะเล พร้อมระเบียงส่วนตัว เตียง คิงไซส์ และสิ่งอำนวยความสะดวกครบครัน</p>
-                <div class="d-flex gap-3 text-muted small mb-4">
-                    <span><i class="bi bi-people me-1"></i> 2 ท่าน</span>
-                    <span><i class="bi bi-arrows-angle me-1"></i> 38 ตร.ม.</span>
-                    <span><i class="bi bi-wifi me-1"></i> ฟรี Wi-Fi</span>
-                </div>
-                <button class="btn btn-primary w-100 mt-auto fw-semibold">จองห้องพักนี้</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- Room Item 2 (Family Room + Promotion Match) -->
-    <div class="col-12 col-lg-6">
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
-            <div class="position-relative">
-                <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" 
-                     class="w-100 object-fit-cover" style="height: 220px;" alt="Family Suite">
-                <span class="badge bg-success position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill">
-                    <i class="bi bi-check-circle me-1"></i> ห้องว่าง
-                </span>
-                <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill fw-bold">
-                    Family Package Free Breakfast
-                </span>
-            </div>
-            <div class="card-body p-4 d-flex flex-column">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <h4 class="fw-bold text-dark mb-0">Family Room Suite</h4>
-                    <div class="text-end">
-                        <span class="fs-4 fw-bold text-primary">฿5,500</span>
-                        <span class="text-muted small">/ คืน</span>
-                    </div>
-                </div>
-                <p class="text-muted small mb-3">ห้องครอบครัวกว้างขวาง พิเศษเมื่อเลือกบริการเสริมเตียงเสริม รับฟรีอาหารเช้าทันที</p>
-                <div class="d-flex gap-3 text-muted small mb-4">
-                    <span><i class="bi bi-people me-1"></i> 4 ท่าน</span>
-                    <span><i class="bi bi-arrows-angle me-1"></i> 65 ตร.ม.</span>
-                    <span><i class="bi bi-egg-fried me-1"></i> รับสิทธิ์อาหารเช้าฟรี</span>
-                </div>
-                <button class="btn btn-primary w-100 mt-auto fw-semibold">จองห้องพักนี้</button>
-            </div>
-        </div>
-    </div>
-</div>
+<script>
+
+    const searchInput = document.getElementById("searchRoom");
+    const priceFilter = document.getElementById("priceFilter");
+    const priceValue = document.getElementById("priceValue");
+    const guestFilter = document.getElementById("guestFilter");
+    const roomTypes = document.querySelectorAll(".room-type");
+    const roomItems = document.querySelectorAll(".room-item");
+
+    function filterRooms() {
+
+        const search = searchInput.value.toLowerCase();
+        const maxPrice = Number(priceFilter.value);
+        const minGuests = Number(guestFilter.value);
+
+        const selectedTypes = Array.from(roomTypes)
+            .filter(x => x.checked)
+            .map(x => x.value);
+
+        let count = 0;
+
+        roomItems.forEach(room => {
+
+            const name = room.dataset.name;
+            const price = Number(room.dataset.price);
+            const guests = Number(room.dataset.guests);
+
+            const matchName = name.toLowerCase().includes(search);
+            const matchPrice = price <= maxPrice;
+            const matchGuests = minGuests === 0 || guests >= minGuests;
+            const matchType =
+                selectedTypes.length === 0 ||
+                selectedTypes.includes(name);
+
+            const show =
+                matchName &&
+                matchPrice &&
+                matchGuests &&
+                matchType;
+
+            room.classList.toggle("d-none", !show);
+
+            if (show) count++;
+
+        });
+
+        document.getElementById("resultCount").textContent = count;
+
+        document.getElementById("noResult")
+            .classList.toggle("d-none", count !== 0);
+
+    }
+
+    searchInput.addEventListener("input", filterRooms);
+
+    priceFilter.addEventListener("input", function () {
+
+        priceValue.textContent =
+            "฿" + Number(this.value).toLocaleString("th-TH");
+
+        filterRooms();
+
+    });
+
+    guestFilter.addEventListener("change", filterRooms);
+
+    roomTypes.forEach(type => {
+        type.addEventListener("change", filterRooms);
+    });
+
+    document.getElementById("resetFilter")
+        .addEventListener("click", function () {
+
+            searchInput.value = "";
+            priceFilter.value = 10000;
+            priceValue.textContent = "฿10,000";
+            guestFilter.value = "0";
+
+            roomTypes.forEach(type => {
+                type.checked = false;
+            });
+
+            filterRooms();
+
+        });
+
+    function onRoomSearchDateChange() {
+        const inInput = document.getElementById("checkIn");
+        const outInput = document.getElementById("checkOut");
+        if (!inInput.value) return;
+
+        const checkIn = new Date(inInput.value);
+        const nextDay = new Date(checkIn);
+        nextDay.setDate(nextDay.getDate() + 1);
+        const nextDayStr = nextDay.toISOString().split("T")[0];
+        outInput.min = nextDayStr;
+
+        if (!outInput.value || new Date(outInput.value) <= checkIn) {
+            outInput.value = nextDayStr;
+        }
+
+        updateActionUrls();
+    }
+
+    function updateActionUrls() {
+        const checkIn = document.getElementById("checkIn").value;
+        const checkOut = document.getElementById("checkOut").value;
+
+        document.querySelectorAll(".room-book-btn").forEach(btn => {
+            const roomName = btn.getAttribute("data-room");
+            btn.href = `/Booking/Create?roomName=${encodeURIComponent(roomName)}&checkIn=${checkIn}&checkOut=${checkOut}`;
+        });
+
+        document.querySelectorAll(".room-detail-btn").forEach(btn => {
+            const roomName = btn.getAttribute("data-room");
+            btn.href = `/Home/RoomDetails?roomName=${encodeURIComponent(roomName)}&checkIn=${checkIn}&checkOut=${checkOut}`;
+        });
+    }
+
+    // ตรวจสอบวันที่เบื้องต้น
+    document.getElementById("dateSearch")
+        .addEventListener("click", function () {
+
+            const checkIn = document.getElementById("checkIn").value;
+            const checkOut = document.getElementById("checkOut").value;
+
+            if (!checkIn || !checkOut) {
+                alert("กรุณาเลือกวันเช็กอินและวันเช็กเอาต์");
+                return;
+            }
+
+            if (checkOut <= checkIn) {
+                alert("วันเช็กเอาต์ต้องอยู่หลังวันเช็กอิน");
+                return;
+            }
+
+            updateActionUrls();
+            alert("อัปเดตวันเข้าพักเรียบร้อยแล้ว (" + checkIn + " ถึง " + checkOut + ")\nราคาห้องพักเป็นราคามาตรฐานเท่ากันทุกวัน");
+        });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        onRoomSearchDateChange();
+    });
+
+</script>
